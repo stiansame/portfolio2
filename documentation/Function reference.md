@@ -26,6 +26,8 @@ main.jsx                sets light/dark theme before the first render (system se
 
 `styles.js` holds the shared classes: `buttonFilled`, `buttonOutline`, `buttonIcon`, `section` and `sectionTitle`.
 
+`src/data/projects.js` holds all project content as one list (`projects`), with no functions. The teaser cards and article pages will read from it. `src/projects.test.js` checks it against the brief's limits, and `ContactForm.test.js` tests `invalidFields`.
+
 ## Functions
 
 | Function | File | What it does | Uses | Used by |
@@ -40,7 +42,7 @@ main.jsx                sets light/dark theme before the first render (system se
 | `Home` | `src/pages/Home.jsx` | The home page: intro with Say hi, See my work and GitHub, then the project section, About me and Contact me. Scrolls to `#projects`, `#about` or `#contact` when arriving from another page. | `About`, `ContactForm`, `GitHubLink`, `buttonFilled`, `buttonOutline`, `buttonIcon`, `section`, `sectionTitle` | `App` |
 | `About` | `src/components/About.jsx` | About me text and the list of tools and technologies. | `section`, `sectionTitle` | `Home` |
 | `ContactForm` | `src/components/ContactForm.jsx` | Contact section with intro, e-mail link and the form: an error message under each invalid field, a status message under the buttons, honeypot, Send and Clear Form. | `invalidFields`, `handleSubmit`, `clear`, `buttonFilled`, `buttonOutline`, `section`, `sectionTitle` | `Home` |
-| `invalidFields` | `src/components/ContactForm.jsx` | Returns the fields that break their rule. With `onlyFilled`, empty fields are skipped, so leaving a field shows only real mistakes. | – | `ContactForm`, `handleSubmit` |
+| `invalidFields` | `src/components/ContactForm.jsx` | Returns the fields that break their rule. With `onlyFilled`, empty fields are skipped, so leaving a field shows only real mistakes. | – | `ContactForm`, `handleSubmit`, `ContactForm.test.js` |
 | `handleSubmit` | `src/components/ContactForm.jsx` | Validates all fields, then posts the form to Netlify Forms and shows a success or failure message. | `invalidFields` | `ContactForm` |
 | `clear` | `src/components/ContactForm.jsx` | Empties the fields and removes errors and status. | – | `ContactForm` |
 | `NotFound` | `src/pages/NotFound.jsx` | 404 page with its own page title and a button back to the home page. | `buttonOutline` | `App` |

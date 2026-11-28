@@ -44,7 +44,10 @@ Open the local URL printed by Vite.
 
 ## 🧪 Automated tests
 
-A [Vitest](https://vitest.dev/guide/) test will check the project data against the assignment limits: every teaser is 130 characters or fewer, every image is 200 KB or smaller, and no required field is missing. It is added together with the project data.
+The tests use [Vitest](https://vitest.dev/guide/) and also run on every Netlify build, so a broken rule stops the deploy.
+
+- `src/projects.test.js` checks the project data against the assignment limits: every teaser is 130 characters or fewer, every image is webp, png or jpeg and 200 KB or smaller, no required field is missing and every slug is unique.
+- `src/components/ContactForm.test.js` checks the contact form validation: valid input, an invalid e-mail address, and empty fields while typing versus on submit.
 
 ## ✅ Verify locally
 

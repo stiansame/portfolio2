@@ -39,7 +39,8 @@ const inputClass =
   "w-full rounded-md border border-foreground/15 bg-foreground/[0.03] px-4 py-2.5 caret-accent outline-none transition-colors focus:border-accent focus:bg-accent/15";
 
 /** Fields that fail validation; with onlyFilled, empty fields are skipped. */
-function invalidFields(values, onlyFilled = false) {
+// eslint-disable-next-line react-refresh/only-export-components -- exported only so ContactForm.test.js can test it
+export function invalidFields(values, onlyFilled = false) {
   return fields.filter(({ name, valid }) => {
     const value = values[name].trim();
     return !(onlyFilled && value === "") && !valid(value);
