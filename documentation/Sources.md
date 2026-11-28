@@ -7,7 +7,7 @@ Sources and assets used in the Portfolio 2 project, with their overall purpose.
 | Stian Rostad, FIGMA | [Style guide](https://www.figma.com/design/HwUlA0m9bsiMpKWEpDn0mF) · [Sitemap and user flow](https://www.figma.com/board/FgHEXRTOsPqU19IT0YQivs) | Colours, typography, components, page sketches, sitemap and user flow. |
 | stianrostad.no by Stian Rostad | [Live site](https://www.stianrostad.no) · private repository | Colours, fonts, light/dark theme, button sweep effect, header design, skills list, and the contact form fields, rules and messages. |
 | Portfolio 1 by Stian Rostad | [Github Repo](https://github.com/stiansame/portfolio1) | The original portfolio this assignment upgrades; project texts, structure, the light/dark slider toggle and the floating corner links. |
-| Holidaze by Stian Rostad | [Live site](https://holidaze-fed2-pe2-stiansame.netlify.app/) · [Github Repo](https://github.com/stiansame/fed2_pe2_holidaze) | Vite, ESLint and Netlify configuration; README and documentation layout. |
+| Holidaze by Stian Rostad | [Live site](https://holidaze-fed2-pe2-stiansame.netlify.app/) · [Github Repo](https://github.com/stiansame/fed2_pe2_holidaze) | Vite, ESLint and Netlify configuration; README and documentation layout; project text and screenshot for Holidaze. |
 | Indian Type Foundry | [Poppins](https://fonts.google.com/specimen/Poppins) · Google Fonts | Interface typeface. |
 | React | [Documentation](https://react.dev/learn) | Components, state and user interactions. |
 | React Router | [Documentation](https://reactrouter.com/start/declarative/routing) | Routing and navigation. |
