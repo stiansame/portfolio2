@@ -44,7 +44,7 @@ export default function ProjectCarousel() {
       <ul
         ref={list}
         onScroll={handleScroll}
-        className={`mx-[calc(50%-50vw)] flex snap-x snap-mandatory gap-10 overflow-x-auto pt-2 pb-10 [scrollbar-width:none] md:gap-16 ${row}`}
+        className={`mx-[calc(50%-50vw)] flex snap-x snap-mandatory gap-10 overflow-x-auto -mt-4 pt-4 pb-16 [scrollbar-width:none] md:gap-16 ${row}`}
       >
         {projects.map((project, i) => (
           <li key={project.slug} className="shrink-0 basis-(--card) snap-start">
@@ -52,7 +52,7 @@ export default function ProjectCarousel() {
           </li>
         ))}
       </ul>
-      <div className="flex items-end gap-3">
+      <div className="-mt-6 flex items-end gap-3">
         {arrowButton(-1, "Previous project", "m15 18-6-6 6-6")}
         <ol className="flex flex-1 gap-2">
           {projects.map((project, i) => (
