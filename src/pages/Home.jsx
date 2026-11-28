@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import About from "../components/About.jsx";
 import ContactForm from "../components/ContactForm.jsx";
 import GitHubLink from "../components/GitHubLink.jsx";
+import ProjectCarousel from "../components/ProjectCarousel.jsx";
 import { buttonFilled, buttonIcon, buttonOutline, section, sectionTitle } from "../styles.js";
 
 export default function Home() {
@@ -29,9 +30,9 @@ export default function Home() {
           <GitHubLink className={buttonIcon} />
         </div>
       </section>
-      {/* The teaser cards are added in issue #7. */}
       <section id="projects" className={section}>
         <h2 className={sectionTitle}>See my work</h2>
+        <ProjectCarousel />
       </section>
       <About />
       <ContactForm />

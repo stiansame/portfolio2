@@ -71,11 +71,11 @@ Netlify builds from `main`. The root `netlify.toml` sets Node.js 24, runs lint, 
 
 **Home page**
 
-- [ ] Teaser card for each project.
-- [ ] Project thumbnail (webp, png or jpeg, 200 KB or smaller).
-- [ ] Project title.
-- [ ] Short description of two lines, at most 120–130 characters.
-- [ ] The card links to the project's article page.
+- [x] Teaser card for each project.
+- [x] Project thumbnail (webp, png or jpeg, 200 KB or smaller).
+- [x] Project title.
+- [x] Short description of two lines, at most 120–130 characters.
+- [x] The card links to the project's article page.
 
 **Article pages (one per project)**
 
