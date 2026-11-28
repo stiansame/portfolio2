@@ -1,6 +1,11 @@
 // Button with a background that sweeps in from the left on hover (btn-sweep in new_portfolio).
-const button =
-  "relative z-0 inline-flex items-center gap-2 overflow-hidden rounded-lg border-2 border-accent px-5 py-2 font-semibold transition-colors duration-500 before:absolute before:inset-y-0 before:left-0 before:-z-10 before:w-0 before:transition-[width] before:duration-500 hover:before:w-full motion-reduce:before:transition-none";
+const sweep =
+  "relative z-0 inline-flex items-center whitespace-nowrap justify-center gap-2 overflow-hidden border-2 border-accent font-semibold transition-colors duration-500 before:absolute before:inset-y-0 before:left-0 before:-z-10 before:w-0 before:transition-[width] before:duration-500 hover:before:w-full motion-reduce:before:transition-none disabled:opacity-60";
+const outline = `${sweep} bg-background text-accent before:bg-accent hover:text-background`;
 
-export const buttonOutline = `${button} bg-background text-accent before:bg-accent hover:text-background`;
-export const buttonFilled = `${button} bg-accent text-background before:bg-background hover:text-accent`;
+export const buttonOutline = `${outline} rounded-lg px-5 py-2`;
+export const buttonFilled = `${sweep} rounded-lg px-5 py-2 bg-accent text-background before:bg-background hover:text-accent`;
+export const buttonIcon = `${outline} size-10 rounded-full`;
+// scroll-mt keeps section titles clear of the sticky header when jumping to #projects, #about or #contact.
+export const section = "scroll-mt-20 py-16";
+export const sectionTitle = "mb-8 text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-accent";

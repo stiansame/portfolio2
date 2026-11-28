@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="motion-safe:scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,6 +11,11 @@
   </head>
   <body class="bg-background font-sans text-foreground">
     <div id="root"></div>
+    <!-- Lets Netlify Forms detect the React contact form when the site is deployed. -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input name="name" /><input name="email" /><input name="subject" /><textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
