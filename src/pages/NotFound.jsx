@@ -1,13 +1,15 @@
 import { Link } from "react-router";
+import { buttonOutline } from "../styles.js";
 
 export default function NotFound() {
   return (
-    <main className="p-8">
+    <section>
       <title>Page not found – Stian Rostad</title>
       <h1 className="text-4xl font-bold">Page not found</h1>
-      <Link to="/" className="underline">
+      <p className="mt-3">The page you are looking for does not exist.</p>
+      <Link to="/" className={`${buttonOutline} mt-6`}>
         Back to the home page
       </Link>
-    </main>
+    </section>
   );
 }
