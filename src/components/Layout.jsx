@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
-import Header from "./Header.jsx";
+import FloatingLinks from "./FloatingLinks.jsx";
 import Footer from "./Footer.jsx";
+import Header from "./Header.jsx";
 
 export default function Layout() {
   return (
@@ -10,6 +11,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <FloatingLinks />
     </div>
   );
 }
