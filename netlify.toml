@@ -1,0 +1,12 @@
+[build]
+  command = "npm run lint && npm test && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Serve React routes on direct visits and page refreshes.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
