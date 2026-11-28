@@ -2,7 +2,7 @@
 
 Multipage portfolio for Stian Rostad, made for the Noroff Frontend Development *Portfolio 2* assignment. The home page shows a teaser card for each featured project, and each card opens the project's article page.
 
-**Live site:** _coming soon_
+**Live site:** [stianrostad-portfolio2.netlify.app](https://stianrostad-portfolio2.netlify.app/)
 
 ## Built with
 
