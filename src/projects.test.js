@@ -17,7 +17,8 @@ describe.each(projects)("$title", (project) => {
 
   test("image is webp, png or jpeg and 200 KB or smaller", () => {
     expect(project.image).toMatch(/\.(webp|png|jpe?g)$/);
-    expect(statSync(`public${project.image}`).size).toBeLessThanOrEqual(200 * 1024);
+    // 200 KB counted strictly as 200,000 bytes.
+    expect(statSync(`public${project.image}`).size).toBeLessThanOrEqual(200_000);
   });
 });
 

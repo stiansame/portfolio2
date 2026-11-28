@@ -1,5 +1,5 @@
 // All project content. Teaser cards and article pages both read from here; src/projects.test.js checks the limits.
-// Images are temporary screenshots until each project has been improved (issues #10–#13).
+// Images: 1000 px wide JPEG under 200 KB. Beer, Bikes & Boobs still uses the old screenshot from Portfolio 1.
 export const projects = [
   {
     slug: "frontend-shitposting",
@@ -8,8 +8,8 @@ export const projects = [
     teaser: "A social media front end where users register, post, comment, react and follow each other, built on the Noroff API.",
     summary: "A JavaScript front end for an existing social media platform, with full create, read, update and delete for posts.",
     image: "/images/frontend-shitposting.jpg",
-    imageAlt: "The FrontEnd ShitPosting feed with posts, search and filters",
-    imageCaption: "The post feed, with search and filter at the top.",
+    imageAlt: "The FrontEnd ShitPosting feed: a list of posts with images, tags, likes and comments, and search and filter on the left",
+    imageCaption: "The post feed, with search, a filter and a button for new posts.",
     liveUrl: "https://noroffsocialfrontendshitposting.netlify.app/feed/",
     readmeUrl: "https://github.com/stiansame/fed2_ca2#readme",
     tech: ["JavaScript", "Tailwind CSS", "Noroff Social API"],
@@ -25,8 +25,8 @@ export const projects = [
     teaser: "An auction site where users list items for sale and bid on items from others, with a clean and easy-to-use interface.",
     summary: "An auction site for the Noroff community: list items, place bids and follow your own listings and wins.",
     image: "/images/noroff-tradehub.jpg",
-    imageAlt: "Noroff TradeHub listing page with items and current bids",
-    imageCaption: "Active listings with their current highest bid.",
+    imageAlt: "Noroff TradeHub live listings: auction cards with item photos, highest bid and time left",
+    imageCaption: "Live listings with search, sorting, highest bid and time left.",
     liveUrl: "https://fed2-sp2-auctionsite.netlify.app/",
     readmeUrl: "https://github.com/stiansame/fed2_SP2_auctionsite#readme",
     tech: ["JavaScript", "Vite", "Tailwind CSS", "Vitest", "Playwright"],
@@ -59,8 +59,8 @@ export const projects = [
     teaser: "An accommodation booking site: search venues, check availability and book, while hosts manage their own listings.",
     summary: "An accommodation booking front end for the Noroff Holidaze API, for both guests and venue managers.",
     image: "/images/holidaze.jpg",
-    imageAlt: "The Holidaze home page with venue search and highly rated stays",
-    imageCaption: "The home page, with search and highly rated stays.",
+    imageAlt: "The Holidaze account dashboard for a venue manager: profile, booking statistics, own venues and upcoming stays",
+    imageCaption: "The account dashboard for a signed-in venue manager.",
     liveUrl: "https://holidaze-fed2-pe2-stiansame.netlify.app/",
     readmeUrl: "https://github.com/stiansame/fed2_pe2_holidaze#readme",
     tech: ["React", "React Router", "TanStack Query", "Tailwind CSS", "Leaflet"],

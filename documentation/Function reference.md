@@ -14,6 +14,9 @@ main.jsx                sets light/dark theme before the first render (system se
         ├── <page>      Home on "/", NotFound on any unknown URL
         │   └── Home
         │       ├── GitHubLink
+        │       ├── ProjectCarousel
+        │       │   ├── handleScroll, show, arrowButton, number
+        │       │   └── ProjectCard  one per item in data/projects.js
         │       ├── About
         │       └── ContactForm
         │           ├── invalidFields
@@ -26,20 +29,26 @@ main.jsx                sets light/dark theme before the first render (system se
 
 `styles.js` holds the shared classes: `buttonFilled`, `buttonOutline`, `buttonIcon`, `section` and `sectionTitle`.
 
-`src/data/projects.js` holds all project content as one list (`projects`), with no functions. The teaser cards and article pages will read from it. `src/projects.test.js` checks it against the brief's limits, and `ContactForm.test.js` tests `invalidFields`.
+`src/data/projects.js` holds all project content as one list (`projects`), with no functions. The teaser cards read from it, and the article pages will too. `src/projects.test.js` checks it against the brief's limits, and `ContactForm.test.js` tests `invalidFields`.
 
 ## Functions
 
 | Function | File | What it does | Uses | Used by |
 | --- | --- | --- | --- | --- |
 | `App` | `src/App.jsx` | Maps URLs to pages inside `Layout`: `/` to `Home`, everything else to `NotFound`. | `Layout`, `Home`, `NotFound` | `main.jsx` |
-| `Layout` | `src/components/Layout.jsx` | Header, the current page (`<Outlet />`), footer and the floating links. Keeps the footer at the bottom on short pages. | `Header`, `Footer`, `FloatingLinks` | `App` |
+| `Layout` | `src/components/Layout.jsx` | Header, the current page (`<Outlet />`), footer and the floating links. Keeps the footer at the bottom on short pages, and clips sideways overflow from the full-width carousel. | `Header`, `Footer`, `FloatingLinks` | `App` |
 | `Header` | `src/components/Header.jsx` | Sticky top bar with the name and theme toggle. On desktop it also holds "projects", "about" and a "get in touch" button. On mobile those links, followed by GitHub, move to a fixed bar at the bottom of the screen. Both menus render from the same `links` list. | `ThemeToggle`, `GitHubLink`, `buttonFilled` | `Layout` |
 | `ThemeToggle` | `src/components/ThemeToggle.jsx` | The slider from Portfolio 1: switches between light and dark mode and saves the choice in `localStorage` (`theme`). If storage is blocked, the theme still switches but is not remembered. | – | `Header` |
 | `GitHubLink` | `src/components/GitHubLink.jsx` | Link to the GitHub profile (new tab, screen-reader label) with the GitHub mark as an inline SVG. Takes `className`, so each place only sets the styling. | – | `Header`, `Home`, `FloatingLinks` |
 | `Footer` | `src/components/Footer.jsx` | Copyright line with the assignment name and code. Extra bottom padding on mobile so the bottom menu does not cover it. | – | `Layout` |
 | `FloatingLinks` | `src/components/FloatingLinks.jsx` | GitHub link and back-to-top arrow, fixed in the bottom-right corner on desktop; hidden on mobile. The arrow is a plain `#` link. | `GitHubLink`, `buttonIcon` | `Layout` |
-| `Home` | `src/pages/Home.jsx` | The home page: intro with Say hi, See my work and GitHub, then the project section, About me and Contact me. Scrolls to `#projects`, `#about` or `#contact` when arriving from another page. | `About`, `ContactForm`, `GitHubLink`, `buttonFilled`, `buttonOutline`, `buttonIcon`, `section`, `sectionTitle` | `App` |
+| `Home` | `src/pages/Home.jsx` | The home page: intro with Say hi, See my work and GitHub, then the `ProjectCarousel`, About me and Contact me. Scrolls to `#projects`, `#about` or `#contact` when arriving from another page. | `About`, `ContactForm`, `GitHubLink`, `ProjectCarousel`, `buttonFilled`, `buttonOutline`, `buttonIcon`, `section`, `sectionTitle` | `App` |
+| `ProjectCarousel` | `src/components/ProjectCarousel.jsx` | A full-width row of teaser cards (it breaks out of the page column) that snaps card by card. Below it: previous/next arrows around numbered segments (01–04). The segments fill up to the active card, clicking one scrolls to that card, and the arrows wrap around (next on 04 goes to 01, previous on 01 goes to 04). Extra right padding lets every card, also the last, scroll to the start position. | `ProjectCard`, `projects`, `handleScroll`, `show`, `arrowButton`, `number` | `Home` |
+| `handleScroll` | `src/components/ProjectCarousel.jsx` | Works out which card is active from the scroll position (scroll distance divided by the distance between two cards). | – | `ProjectCarousel` |
+| `show` | `src/components/ProjectCarousel.jsx` | Smooth-scrolls the row to card `i`. | – | `ProjectCarousel` (segment buttons) |
+| `arrowButton` | `src/components/ProjectCarousel.jsx` | Draws the previous (step −1) or next (step 1) arrow. Clicking it shows the neighbouring card and wraps around from 04 to 01 and back. | `show` | `ProjectCarousel` |
+| `number` | `src/components/ProjectCarousel.jsx` | Formats an index as a two-digit project number: 0 → "01". | – | `ProjectCarousel` |
+| `ProjectCard` | `src/components/ProjectCard.jsx` | Teaser card for one project: image, title, teaser clamped to two lines and "Read more". The whole card is one link to `/projects/:slug`. The image is black and white until hover, and the active card always gets colour. | `project`, `active` (props) | `ProjectCarousel` |
 | `About` | `src/components/About.jsx` | About me text and the list of tools and technologies. | `section`, `sectionTitle` | `Home` |
 | `ContactForm` | `src/components/ContactForm.jsx` | Contact section with intro, e-mail link and the form: an error message under each invalid field, a status message under the buttons, honeypot, Send and Clear Form. | `invalidFields`, `handleSubmit`, `clear`, `buttonFilled`, `buttonOutline`, `section`, `sectionTitle` | `Home` |
 | `invalidFields` | `src/components/ContactForm.jsx` | Returns the fields that break their rule. With `onlyFilled`, empty fields are skipped, so leaving a field shows only real mistakes. | – | `ContactForm`, `handleSubmit`, `ContactForm.test.js` |
