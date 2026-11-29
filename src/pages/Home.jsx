@@ -13,6 +13,11 @@ export default function Home() {
 
   return (
     <>
+      {/* Lives here, not in index.html, so a project page can set its own description without a duplicate. */}
+      <meta
+        name="description"
+        content="Frontend projects by Stian Rostad, built during the Frontend Development studies at Noroff."
+      />
       <section>
         <h1 className="text-[clamp(2.5rem,5vw,4rem)] leading-tight font-bold tracking-tight">Hi, I’m Stian</h1>
         <p className="mt-3 text-[clamp(1.4rem,2.4vw,2.1rem)] font-bold text-accent">Frontend Developer</p>

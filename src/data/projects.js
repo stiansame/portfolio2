@@ -1,5 +1,7 @@
 // All project content. Teaser cards and article pages both read from here; src/projects.test.js checks the limits.
-// Images: 1000 px wide JPEG under 200 KB. Beer, Bikes & Boobs still uses the old screenshot from Portfolio 1.
+// Optional per project: improvements: [{ text, commitUrl, before, after }], shown as "What I improved".
+// before/after are screenshot paths (both or neither). src/projects.test.js checks links and image sizes.
+// Images: 16:9 screenshots (top of the page), JPEG under 200 KB. Beer, Bikes & Boobs still uses the old screenshot from Portfolio 1.
 export const projects = [
   {
     slug: "frontend-shitposting",

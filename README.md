@@ -46,7 +46,7 @@ Open the local URL printed by Vite.
 
 The tests use [Vitest](https://vitest.dev/guide/) and also run on every Netlify build, so a broken rule stops the deploy.
 
-- `src/projects.test.js` checks the project data against the assignment limits: every teaser is 130 characters or fewer, every image is webp, png or jpeg and 200 KB or smaller, no required field is missing and every slug is unique.
+- `src/projects.test.js` checks the project data against the assignment limits: every teaser is 130 characters or fewer, every image is webp, png or jpeg and 200 KB or smaller, no required field is missing and every slug is unique. For each improvement it checks the GitHub commit link and that before/after screenshots come in pairs within the size limit.
 - `src/components/ContactForm.test.js` checks the contact form validation: valid input, an invalid e-mail address, and empty fields while typing versus on submit.
 
 ## ✅ Verify locally
@@ -79,11 +79,11 @@ Netlify builds from `main`. The root `netlify.toml` sets Node.js 24, runs lint, 
 
 **Article pages (one per project)**
 
-- [ ] Article title, short description and share/copy link.
-- [ ] Article image with caption (webp, png or jpeg, 200 KB or smaller).
-- [ ] Link to the live site, opening in a new tab.
-- [ ] Link to the GitHub README, opening in a new tab.
-- [ ] Main content with a more detailed description.
+- [x] Article title, short description and share/copy link.
+- [x] Article image with caption (webp, png or jpeg, 200 KB or smaller).
+- [x] Link to the live site, opening in a new tab.
+- [x] Link to the GitHub README, opening in a new tab.
+- [x] Main content with a more detailed description.
 
 **Technical requirements**
 
