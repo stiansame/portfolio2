@@ -1,9 +1,17 @@
-import { Outlet } from "react-router";
+import { useEffect } from "react";
+import { Outlet, useLocation } from "react-router";
 import FloatingLinks from "./FloatingLinks.jsx";
 import Footer from "./Footer.jsx";
 import Header from "./Header.jsx";
 
 export default function Layout() {
+  const { pathname, hash } = useLocation();
+  // A new page starts at the top; without this, a project page opens at the scroll position of the home page.
+  // Links like /#projects are left alone: Home scrolls to that section itself.
+  useEffect(() => {
+    if (!hash) scrollTo(0, 0);
+  }, [pathname, hash]);
+
   return (
     // overflow-x-clip: 100vw in the full-width carousel includes the scrollbar; clip (not hidden) keeps the header sticky.
     <div className="flex min-h-dvh flex-col overflow-x-clip">

@@ -5,6 +5,12 @@ import { projects } from "./data/projects.js";
 // The limits from the Portfolio 2 brief.
 const required = ["slug", "title", "course", "teaser", "summary", "image", "imageAlt", "imageCaption", "liveUrl", "readmeUrl"];
 
+/** An image is webp, png or jpeg and 200 KB or smaller, counted strictly as 200,000 bytes. */
+function expectValidImage(path) {
+  expect(path).toMatch(/\.(webp|png|jpe?g)$/);
+  expect(statSync(`public${path}`).size, path).toBeLessThanOrEqual(200_000);
+}
+
 describe.each(projects)("$title", (project) => {
   test("has every required field", () => {
     for (const field of required) expect(project[field], field).toBeTruthy();
@@ -16,9 +22,16 @@ describe.each(projects)("$title", (project) => {
   });
 
   test("image is webp, png or jpeg and 200 KB or smaller", () => {
-    expect(project.image).toMatch(/\.(webp|png|jpe?g)$/);
-    // 200 KB counted strictly as 200,000 bytes.
-    expect(statSync(`public${project.image}`).size).toBeLessThanOrEqual(200_000);
+    expectValidImage(project.image);
+  });
+
+  test("improvements have text, a GitHub commit link and both or no screenshots", () => {
+    for (const { text, commitUrl, before, after } of project.improvements ?? []) {
+      expect(text).toBeTruthy();
+      expect(commitUrl).toMatch(/^https:\/\/github\.com\/stiansame\/[^/]+\/commit\/[0-9a-f]{7,40}$/);
+      expect(Boolean(before)).toBe(Boolean(after));
+      if (before) [before, after].forEach(expectValidImage);
+    }
   });
 });
 

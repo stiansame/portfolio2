@@ -11,7 +11,7 @@ main.jsx                sets light/dark theme before the first render (system se
         ├── Header      sticky top bar; bottom menu on mobile
         │   ├── ThemeToggle
         │   └── GitHubLink
-        ├── <page>      Home on "/", NotFound on any unknown URL
+        ├── <page>      Home on "/", ProjectPage on "/projects/:slug", NotFound on any unknown URL
         │   └── Home
         │       ├── GitHubLink
         │       ├── ProjectCarousel
@@ -22,6 +22,11 @@ main.jsx                sets light/dark theme before the first render (system se
         │           ├── invalidFields
         │           ├── handleSubmit ── invalidFields, Netlify Forms
         │           └── clear
+        │   └── ProjectPage
+        │       ├── ExternalLink  live site, README and commit links
+        │       ├── ShareButton
+        │       │   └── share
+        │       └── NotFound  when the slug is unknown
         ├── Footer
         └── FloatingLinks
             └── GitHubLink
@@ -29,14 +34,14 @@ main.jsx                sets light/dark theme before the first render (system se
 
 `styles.js` holds the shared classes: `buttonFilled`, `buttonOutline`, `buttonIcon`, `section` and `sectionTitle`.
 
-`src/data/projects.js` holds all project content as one list (`projects`), with no functions. The teaser cards read from it, and the article pages will too. `src/projects.test.js` checks it against the brief's limits, and `ContactForm.test.js` tests `invalidFields`.
+`src/data/projects.js` holds all project content as one list (`projects`), with no functions. The teaser cards and the article pages read from it. `src/projects.test.js` checks it against the brief's limits, and `ContactForm.test.js` tests `invalidFields`.
 
 ## Functions
 
 | Function | File | What it does | Uses | Used by |
 | --- | --- | --- | --- | --- |
-| `App` | `src/App.jsx` | Maps URLs to pages inside `Layout`: `/` to `Home`, everything else to `NotFound`. | `Layout`, `Home`, `NotFound` | `main.jsx` |
-| `Layout` | `src/components/Layout.jsx` | Header, the current page (`<Outlet />`), footer and the floating links. Keeps the footer at the bottom on short pages, and clips sideways overflow from the full-width carousel. | `Header`, `Footer`, `FloatingLinks` | `App` |
+| `App` | `src/App.jsx` | Maps URLs to pages inside `Layout`: `/` to `Home`, `/projects/:slug` to `ProjectPage`, everything else to `NotFound`. | `Layout`, `Home`, `ProjectPage`, `NotFound` | `main.jsx` |
+| `Layout` | `src/components/Layout.jsx` | Header, the current page (`<Outlet />`), footer and the floating links. Keeps the footer at the bottom on short pages, clips sideways overflow from the full-width carousel, and scrolls to the top when the page changes (unless the link has a #section). | `Header`, `Footer`, `FloatingLinks` | `App` |
 | `Header` | `src/components/Header.jsx` | Sticky top bar with the name and theme toggle. On desktop it also holds "projects", "about" and a "get in touch" button. On mobile those links, followed by GitHub, move to a fixed bar at the bottom of the screen. Both menus render from the same `links` list. | `ThemeToggle`, `GitHubLink`, `buttonFilled` | `Layout` |
 | `ThemeToggle` | `src/components/ThemeToggle.jsx` | The slider from Portfolio 1: switches between light and dark mode and saves the choice in `localStorage` (`theme`). If storage is blocked, the theme still switches but is not remembered. | – | `Header` |
 | `GitHubLink` | `src/components/GitHubLink.jsx` | Link to the GitHub profile (new tab, screen-reader label) with the GitHub mark as an inline SVG. Takes `className`, so each place only sets the styling. | – | `Header`, `Home`, `FloatingLinks` |
@@ -54,4 +59,8 @@ main.jsx                sets light/dark theme before the first render (system se
 | `invalidFields` | `src/components/ContactForm.jsx` | Returns the fields that break their rule. With `onlyFilled`, empty fields are skipped, so leaving a field shows only real mistakes. | – | `ContactForm`, `handleSubmit`, `ContactForm.test.js` |
 | `handleSubmit` | `src/components/ContactForm.jsx` | Validates all fields, then posts the form to Netlify Forms and shows a success or failure message. | `invalidFields` | `ContactForm` |
 | `clear` | `src/components/ContactForm.jsx` | Empties the fields and removes errors and status. | – | `ContactForm` |
+| `ProjectPage` | `src/pages/ProjectPage.jsx` | Article page for the project whose slug is in the URL: back link, course, title, summary, share button, image with caption, live site and README links (new tab), tech list, main text and, when the project has `improvements`, a "What I improved" section with commit links and before/after screenshots. Sets its own page title and description. Unknown slug shows `NotFound`. | `projects`, `ShareButton`, `ExternalLink`, `NotFound`, `buttonFilled`, `buttonOutline`, `sectionTitle` | `App` |
+| `ExternalLink` | `src/pages/ProjectPage.jsx` | Link that opens in a new tab with `rel="noopener noreferrer"` and says "(opens in new tab)" to screen readers. | – | `ProjectPage` |
+| `ShareButton` | `src/components/ShareButton.jsx` | Share / copy link button with a status message read out by screen readers. | `share` | `ProjectPage` |
+| `share` | `src/components/ShareButton.jsx` | Opens the phone's share menu when there is one; otherwise copies the page URL and shows "Link copied", or a hint to copy the address bar if the browser blocks the clipboard. | – | `ShareButton` |
 | `NotFound` | `src/pages/NotFound.jsx` | 404 page with its own page title and a button back to the home page. | `buttonOutline` | `App` |
