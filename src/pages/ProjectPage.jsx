@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router";
 import ShareButton from "../components/ShareButton.jsx";
 import { projects } from "../data/projects.js";
-import { buttonFilled, buttonOutline, sectionTitle } from "../styles.js";
+import { buttonFilled, buttonOutline, pageTitle, sectionTitle } from "../styles.js";
 import NotFound from "./NotFound.jsx";
 
 // Link that opens in a new tab, and says so to screen readers.
@@ -32,7 +32,7 @@ export default function ProjectPage() {
       </Link>
 
       <p className="mt-8 text-sm font-semibold text-accent">{course}</p>
-      <h1 className="mt-1 text-[clamp(2.25rem,5vw,3.5rem)] leading-tight font-bold tracking-tight">{title}</h1>
+      <h1 className={`${pageTitle} mt-1`}>{title}</h1>
       <p className="mt-4 text-lg leading-relaxed">{summary}</p>
       <div className="mt-6">
         <ShareButton title={title} />
@@ -60,7 +60,7 @@ export default function ProjectPage() {
         ))}
       </ul>
 
-      <div className="mt-8 space-y-5 text-lg leading-relaxed">
+      <div className="mt-8 space-y-5 leading-relaxed">
         {body.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -72,7 +72,7 @@ export default function ProjectPage() {
           <ol className="space-y-12">
             {improvements.map(({ text, commitUrl, before, after }) => (
               <li key={commitUrl}>
-                <p className="text-lg leading-relaxed">{text}</p>
+                <p className="leading-relaxed">{text}</p>
                 <ExternalLink href={commitUrl} className="mt-2 inline-block font-semibold text-accent hover:underline">
                   See the commit on GitHub
                 </ExternalLink>

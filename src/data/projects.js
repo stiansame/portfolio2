@@ -2,6 +2,9 @@
 // Optional per project: improvements: [{ text, commitUrl, before, after }], shown as "What I improved".
 // before/after are screenshot paths (both or neither). src/projects.test.js checks links and image sizes.
 // Images: 16:9 screenshots (top of the page), JPEG under 200 KB. Beer, Bikes & Boobs still uses the old screenshot from Portfolio 1.
+/** Two-digit project number for list position i: 0 → "01". Used by the carousel and the 404 page. */
+export const projectNumber = (i) => String(i + 1).padStart(2, "0");
+
 export const projects = [
   {
     slug: "frontend-shitposting",

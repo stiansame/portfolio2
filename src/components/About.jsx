@@ -19,28 +19,46 @@ export default function About() {
   return (
     <section id="about" className={section}>
       <h2 className={sectionTitle}>About me</h2>
-      <div className="grid gap-10 lg:grid-cols-[3fr_2fr]">
-        <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
+      {/* Photo first, then the text; tools and technologies underneath both. */}
+      <div className="grid items-start gap-8 sm:grid-cols-[auto_1fr]">
+        {/* Accent frame like the sketch, black and white until hover. The green dot on the frame says "I'm on". */}
+        <figure className="group relative w-40 rounded-2xl border-2 border-accent p-1.5 md:w-48">
+          <img
+            src="/images/stian-rostad.jpg"
+            alt="Stian Rostad smiling, in a beige sweater against a mint green wall"
+            width="800"
+            height="800"
+            loading="lazy"
+            className="aspect-square w-full rounded-xl object-cover grayscale transition-[filter] duration-500 group-hover:grayscale-0"
+          />
+          <span className="absolute -right-1.5 -bottom-1.5 flex size-4" title="Available">
+            <span className="absolute inset-0 animate-ping rounded-full bg-green-500 opacity-60 motion-reduce:hidden" />
+            <span className="relative size-4 rounded-full bg-green-500 ring-2 ring-background" />
+          </span>
+          <figcaption className="sr-only">Available for new projects</figcaption>
+        </figure>
+        <div className="max-w-2xl space-y-5 leading-relaxed">
           <p>
-            I’m Stian Rostad, and I build websites that look great, are easy to use and work in practice. I take
-            care of the whole project, from design and user experience to everything under the hood.
+            I’m Stian, a frontend developer from Norway who likes turning ideas into fast, friendly websites.
+            Design, user experience, code: I enjoy every part of the process, from the first sketch in Figma to the
+            last line of code.
           </p>
           <p>
-            You get clean work, clear communication and a solution that’s easy to maintain. Have a project in mind?
-            Get in touch for a no-obligation chat.
+            I studied Frontend Development at Noroff, and when I’m not building something, I’m probably thinking
+            about what to build next. Got an idea you want to make real?
+            <br />
+            Say hi.
           </p>
-        </div>
-        <div>
-          <h3 className="mb-4 font-semibold">Tools and technologies</h3>
-          <ul className="flex flex-wrap gap-2">
-            {skills.map((skill) => (
-              <li key={skill} className="rounded-lg border-2 border-accent px-3 py-1 text-sm font-semibold">
-                {skill}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
+      <h3 className="mt-10 mb-4 font-semibold">Tools and technologies</h3>
+      <ul className="flex flex-wrap gap-2">
+        {skills.map((skill) => (
+          <li key={skill} className="rounded-lg border-2 border-accent px-3 py-1 text-sm font-semibold">
+            {skill}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

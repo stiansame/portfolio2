@@ -1,9 +1,8 @@
 import { useRef, useState } from "react";
-import { projects } from "../data/projects.js";
+import { projectNumber, projects } from "../data/projects.js";
 import ProjectCard from "./ProjectCard.jsx";
 
 const n = projects.length;
-const number = (i) => String(i + 1).padStart(2, "0");
 // --edge lines the first card up with the page content (max-w-6xl minus its 1rem padding).
 // The right padding lets every card, also the last one, scroll to that same spot.
 const row =
@@ -64,7 +63,7 @@ export default function ProjectCarousel() {
                 aria-current={i === active || undefined}
                 className={`w-full pt-2 text-left text-sm font-semibold ${i === active ? "text-accent" : "text-foreground/50"}`}
               >
-                {number(i)}
+                {projectNumber(i)}
                 <span className={`mt-2 block h-1 rounded-full ${i <= active ? "bg-accent" : "bg-foreground/15"}`} />
               </button>
             </li>
