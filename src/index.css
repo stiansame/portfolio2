@@ -10,6 +10,23 @@
     --color-accent: #cf3329;
     --color-surface: #f6f6f6;
     --shadow-card: 0 20px 45px -15px rgb(0 0 0 / 0.25);
+
+    /* 404 page: the digits drop in with a bounce, and the 0 tilts as if it is looking around. */
+    --animate-drop: drop 0.7s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+    --animate-tilt: tilt 2.4s 1s ease-in-out infinite;
+    @keyframes drop {
+        0% { transform: translateY(-60px); opacity: 0; }
+        100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes tilt {
+        50% { transform: rotate(-12deg); }
+    }
+
+    /* Hero: the project cards float gently up and down. */
+    --animate-float: float 4s ease-in-out infinite;
+    @keyframes float {
+        50% { transform: translateY(-8px); }
+    }
 }
 
 .dark {

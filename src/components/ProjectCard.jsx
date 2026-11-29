@@ -19,7 +19,7 @@ export default function ProjectCard({ project, active }) {
           className={`block aspect-video w-full object-cover object-top grayscale transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0 motion-reduce:transition-none ${active ? "grayscale-0" : ""}`}
         />
       </div>
-      <h3 className="text-lg font-semibold group-hover:text-accent">{title}</h3>
+      <h3 className="font-semibold group-hover:text-accent">{title}</h3>
       <p className="mt-2 line-clamp-2 text-sm leading-relaxed">{teaser}</p>
       <span className="mt-auto pt-4 font-semibold text-accent">Read more →</span>
     </Link>

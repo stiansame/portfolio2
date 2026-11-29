@@ -14,8 +14,9 @@ main.jsx                sets light/dark theme before the first render (system se
         ├── <page>      Home on "/", ProjectPage on "/projects/:slug", NotFound on any unknown URL
         │   └── Home
         │       ├── GitHubLink
+        │       ├── ProjectFan    hero: project screenshots as a fan of cards
         │       ├── ProjectCarousel
-        │       │   ├── handleScroll, show, arrowButton, number
+        │       │   ├── handleScroll, show, arrowButton
         │       │   └── ProjectCard  one per item in data/projects.js
         │       ├── About
         │       └── ContactForm
@@ -26,13 +27,14 @@ main.jsx                sets light/dark theme before the first render (system se
         │       ├── ExternalLink  live site, README and commit links
         │       ├── ShareButton
         │       │   └── share
-        │       └── NotFound  when the slug is unknown
+        │       └── NotFound  when the slug is unknown (also any unknown URL)
+        │           └── useTyping
         ├── Footer
         └── FloatingLinks
             └── GitHubLink
 ```
 
-`styles.js` holds the shared classes: `buttonFilled`, `buttonOutline`, `buttonIcon`, `section` and `sectionTitle`.
+`styles.js` holds the shared classes: `buttonFilled`, `buttonOutline`, `buttonIcon`, `section`, and the type scale `pageTitle`, `sectionTitle` and `subtitle`.
 
 `src/data/projects.js` holds all project content as one list (`projects`), with no functions. The teaser cards and the article pages read from it. `src/projects.test.js` checks it against the brief's limits, and `ContactForm.test.js` tests `invalidFields`.
 
@@ -47,14 +49,14 @@ main.jsx                sets light/dark theme before the first render (system se
 | `GitHubLink` | `src/components/GitHubLink.jsx` | Link to the GitHub profile (new tab, screen-reader label) with the GitHub mark as an inline SVG. Takes `className`, so each place only sets the styling. | – | `Header`, `Home`, `FloatingLinks` |
 | `Footer` | `src/components/Footer.jsx` | Copyright line with the assignment name and code. Extra bottom padding on mobile so the bottom menu does not cover it. | – | `Layout` |
 | `FloatingLinks` | `src/components/FloatingLinks.jsx` | GitHub link and back-to-top arrow, fixed in the bottom-right corner on desktop; hidden on mobile. The arrow is a plain `#` link. | `GitHubLink`, `buttonIcon` | `Layout` |
-| `Home` | `src/pages/Home.jsx` | The home page: intro with Say hi, See my work and GitHub, then the `ProjectCarousel`, About me and Contact me. Scrolls to `#projects`, `#about` or `#contact` when arriving from another page. | `About`, `ContactForm`, `GitHubLink`, `ProjectCarousel`, `buttonFilled`, `buttonOutline`, `buttonIcon`, `section`, `sectionTitle` | `App` |
-| `ProjectCarousel` | `src/components/ProjectCarousel.jsx` | A full-width row of teaser cards (it breaks out of the page column) that snaps card by card. Below it: previous/next arrows around numbered segments (01–04). The segments fill up to the active card, clicking one scrolls to that card, and the arrows wrap around (next on 04 goes to 01, previous on 01 goes to 04). Extra right padding lets every card, also the last, scroll to the start position. | `ProjectCard`, `projects`, `handleScroll`, `show`, `arrowButton`, `number` | `Home` |
+| `Home` | `src/pages/Home.jsx` | The home page: intro with Say hi, See my work and GitHub, then About me, the `ProjectCarousel` and Contact me. The hero has the `ProjectFan` beside the text. Scrolls to `#projects`, `#about` or `#contact` when arriving from another page. | `About`, `ContactForm`, `GitHubLink`, `ProjectFan`, `ProjectCarousel`, `buttonFilled`, `buttonOutline`, `buttonIcon`, `section`, `sectionTitle` | `App` |
+| `ProjectFan` | `src/components/ProjectFan.jsx` | Hero visual: the project screenshots stacked like cards that float, fan out and get colour on hover. The whole stack links to `#projects`. | `projects` | `Home` |
+| `ProjectCarousel` | `src/components/ProjectCarousel.jsx` | A full-width row of teaser cards (it breaks out of the page column) that snaps card by card. Below it: previous/next arrows around numbered segments (01–04). The segments fill up to the active card, clicking one scrolls to that card, and the arrows wrap around (next on 04 goes to 01, previous on 01 goes to 04). Extra right padding lets every card, also the last, scroll to the start position. | `ProjectCard`, `projects`, `projectNumber`, `handleScroll`, `show`, `arrowButton` | `Home` |
 | `handleScroll` | `src/components/ProjectCarousel.jsx` | Works out which card is active from the scroll position (scroll distance divided by the distance between two cards). | – | `ProjectCarousel` |
 | `show` | `src/components/ProjectCarousel.jsx` | Smooth-scrolls the row to card `i`. | – | `ProjectCarousel` (segment buttons) |
 | `arrowButton` | `src/components/ProjectCarousel.jsx` | Draws the previous (step −1) or next (step 1) arrow. Clicking it shows the neighbouring card and wraps around from 04 to 01 and back. | `show` | `ProjectCarousel` |
-| `number` | `src/components/ProjectCarousel.jsx` | Formats an index as a two-digit project number: 0 → "01". | – | `ProjectCarousel` |
 | `ProjectCard` | `src/components/ProjectCard.jsx` | Teaser card for one project: image, title, teaser clamped to two lines and "Read more". The whole card is one link to `/projects/:slug`. The image is black and white until hover, and the active card always gets colour. | `project`, `active` (props) | `ProjectCarousel` |
-| `About` | `src/components/About.jsx` | About me text and the list of tools and technologies. | `section`, `sectionTitle` | `Home` |
+| `About` | `src/components/About.jsx` | About me: framed photo first (black and white until hover, pulsing green "available" dot on the frame), the text beside it, and the tools and technologies below. | `section`, `sectionTitle` | `Home` |
 | `ContactForm` | `src/components/ContactForm.jsx` | Contact section with intro, e-mail link and the form: an error message under each invalid field, a status message under the buttons, honeypot, Send and Clear Form. | `invalidFields`, `handleSubmit`, `clear`, `buttonFilled`, `buttonOutline`, `section`, `sectionTitle` | `Home` |
 | `invalidFields` | `src/components/ContactForm.jsx` | Returns the fields that break their rule. With `onlyFilled`, empty fields are skipped, so leaving a field shows only real mistakes. | – | `ContactForm`, `handleSubmit`, `ContactForm.test.js` |
 | `handleSubmit` | `src/components/ContactForm.jsx` | Validates all fields, then posts the form to Netlify Forms and shows a success or failure message. | `invalidFields` | `ContactForm` |
@@ -63,4 +65,6 @@ main.jsx                sets light/dark theme before the first render (system se
 | `ExternalLink` | `src/pages/ProjectPage.jsx` | Link that opens in a new tab with `rel="noopener noreferrer"` and says "(opens in new tab)" to screen readers. | – | `ProjectPage` |
 | `ShareButton` | `src/components/ShareButton.jsx` | Share / copy link button with a status message read out by screen readers. | `share` | `ProjectPage` |
 | `share` | `src/components/ShareButton.jsx` | Opens the phone's share menu when there is one; otherwise copies the page URL and shows "Link copied", or a hint to copy the address bar if the browser blocks the clipboard. | – | `ShareButton` |
-| `NotFound` | `src/pages/NotFound.jsx` | 404 page with its own page title and a button back to the home page. | `buttonOutline` | `App` |
+| `NotFound` | `src/pages/NotFound.jsx` | 404 page: a big 404 whose digits drop in (the 0 keeps tilting), a short message, a terminal box that types out `cd`, the error and `ls projects`, links to every project and a button home. Animations stop under reduced motion; screen readers get the full terminal text at once. | `useTyping`, `projects`, `projectNumber`, `buttonOutline` | `App`, `ProjectPage` |
+| `useTyping` | `src/pages/NotFound.jsx` | Hook that returns a text typed out one character at a time, pausing at line ends. Shows all of it at once when the visitor prefers reduced motion. | – | `NotFound` |
+| `projectNumber` | `src/data/projects.js` | Two-digit project number for a list position: 0 → "01". | – | `ProjectCarousel`, `NotFound` |

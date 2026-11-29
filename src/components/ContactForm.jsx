@@ -89,7 +89,7 @@ export default function ContactForm() {
       <h2 className={sectionTitle}>Contact me</h2>
       <div className="grid gap-10 lg:grid-cols-[2fr_3fr]">
         <div className="space-y-6">
-          <p className="text-lg leading-relaxed">
+          <p className="leading-relaxed">
             Have a project or an idea? Send me a message and I’ll get back to you as soon as I can – usually within
             one working day.
           </p>
