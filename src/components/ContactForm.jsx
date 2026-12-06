@@ -36,7 +36,7 @@ const sent = { text: "Thanks! Your message has been sent.", success: true };
 const failed = { text: "Could not send the message. Please try again, or email me directly.", success: false };
 const empty = { name: "", email: "", subject: "", message: "" };
 const inputClass =
-  "w-full rounded-md border border-foreground/15 bg-foreground/[0.03] px-4 py-2.5 caret-accent outline-none transition-colors focus:border-accent focus:bg-accent/15";
+  "w-full rounded-lg border border-foreground/15 bg-foreground/[0.03] px-4 py-2.5 caret-accent transition-colors focus:border-accent focus:bg-accent/8";
 
 /** Fields that fail validation; with onlyFilled, empty fields are skipped. */
 // eslint-disable-next-line react-refresh/only-export-components -- exported only so ContactForm.test.js can test it

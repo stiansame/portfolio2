@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { projectNumber, projects } from "../data/projects.js";
 import { buttonOutline, subtitle } from "../styles.js";
+import usePageTitle from "../usePageTitle.js";
 
 const terminal = [
   "$ cd /projects/the-page-you-wanted",
@@ -27,10 +28,10 @@ function useTyping(text) {
 
 export default function NotFound() {
   const typed = useTyping(terminal);
+  usePageTitle("Page not found – Stian Rostad");
 
   return (
     <section className="mx-auto max-w-3xl">
-      <title>Page not found – Stian Rostad</title>
       <h1 className="text-[clamp(5rem,16vw,9rem)] leading-none font-bold tracking-tight text-accent">
         <span className="sr-only">404: page not found</span>
         <span aria-hidden="true" className="inline-flex motion-reduce:*:animate-none">
@@ -45,9 +46,9 @@ export default function NotFound() {
       <p className="mt-2 leading-relaxed">The link might be old, or the page never existed.</p>
 
       {/* Typed out for show; screen readers get the whole text at once from the sr-only copy. */}
-      <pre aria-hidden="true" className="mt-8 min-h-56 overflow-x-auto rounded-xl bg-foreground/5 p-5 font-mono text-sm leading-relaxed">
+      <pre aria-hidden="true" className="mt-8 min-h-56 overflow-x-auto rounded-lg bg-foreground/5 p-5 font-mono text-sm leading-relaxed">
         {typed.split("\n").map((line, i) => (
-          <span key={i} className={`block ${line.startsWith("$") ? "" : line.includes("404") ? "text-accent" : "text-foreground/60"}`}>
+          <span key={i} className={`block ${line.startsWith("$") ? "" : line.includes("404") ? "text-accent" : "text-foreground/70"}`}>
             {line}
           </span>
         ))}
@@ -61,7 +62,7 @@ export default function NotFound() {
           <li key={p.slug}>
             <Link
               to={`/projects/${p.slug}`}
-              className="block rounded-xl border-2 border-foreground/10 px-4 py-3 font-semibold hover:border-accent"
+              className="block rounded-lg border-2 border-foreground/10 px-4 py-3 font-semibold hover:border-accent"
             >
               <span className="text-accent">{projectNumber(i)}</span> {p.title}
             </Link>

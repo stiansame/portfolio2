@@ -22,14 +22,14 @@ export default function About() {
       {/* Photo first, then the text; tools and technologies underneath both. */}
       <div className="grid items-start gap-8 sm:grid-cols-[auto_1fr]">
         {/* Accent frame like the sketch, black and white until hover. The green dot on the frame says "I'm on". */}
-        <figure className="group relative w-40 rounded-2xl border-2 border-accent p-1.5 md:w-48">
+        <figure className="group relative w-40 rounded-lg border-2 border-accent p-1.5 md:w-48">
           <img
             src="/images/stian-rostad.jpg"
             alt="Stian Rostad smiling, in a beige sweater against a mint green wall"
             width="800"
             height="800"
             loading="lazy"
-            className="aspect-square w-full rounded-xl object-cover grayscale transition-[filter] duration-500 group-hover:grayscale-0"
+            className="aspect-square w-full rounded-lg object-cover grayscale transition-[filter] duration-500 group-hover:grayscale-0"
           />
           <span className="absolute -right-1.5 -bottom-1.5 flex size-4" title="Available">
             <span className="absolute inset-0 animate-ping rounded-full bg-green-500 opacity-60 motion-reduce:hidden" />

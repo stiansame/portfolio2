@@ -6,7 +6,7 @@ const n = projects.length;
 // --edge lines the first card up with the page content (max-w-6xl minus its 1rem padding).
 // The right padding lets every card, also the last one, scroll to that same spot.
 const row =
-  "[--card:85vw] [--edge:max(1rem,calc(50vw-35rem))] md:[--card:min(32rem,45vw)] pl-(--edge) scroll-pl-(--edge) pr-[calc(100vw-var(--card)-var(--edge))]";
+  "[--card:85vw] [--edge:max(1rem,calc(50vw-35rem))] lg:[--card:min(32rem,45vw)] pl-(--edge) scroll-pl-(--edge) pr-[calc(100vw-var(--card)-var(--edge))]";
 const arrow = "grid size-9 shrink-0 place-items-center rounded-full text-accent hover:bg-accent/10";
 
 // One full-width row of teaser cards that snaps card by card. Below it: previous/next arrows that wrap
@@ -43,7 +43,7 @@ export default function ProjectCarousel() {
       <ul
         ref={list}
         onScroll={handleScroll}
-        className={`mx-[calc(50%-50vw)] flex snap-x snap-mandatory gap-10 overflow-x-auto -mt-4 pt-4 pb-16 [scrollbar-width:none] md:gap-16 ${row}`}
+        className={`mx-[calc(50%-50vw)] flex snap-x snap-mandatory gap-10 overflow-x-auto -mt-6 pt-6 pb-16 [scrollbar-width:none] md:gap-16 ${row}`}
       >
         {projects.map((project, i) => (
           <li key={project.slug} className="shrink-0 basis-(--card) snap-start">
@@ -61,7 +61,7 @@ export default function ProjectCarousel() {
                 onClick={() => show(i)}
                 aria-label={`Show project ${i + 1}: ${project.title}`}
                 aria-current={i === active || undefined}
-                className={`w-full pt-2 text-left text-sm font-semibold ${i === active ? "text-accent" : "text-foreground/50"}`}
+                className={`w-full pt-2 text-left text-sm font-semibold ${i === active ? "text-accent" : "text-foreground/70"}`}
               >
                 {projectNumber(i)}
                 <span className={`mt-2 block h-1 rounded-full ${i <= active ? "bg-accent" : "bg-foreground/15"}`} />

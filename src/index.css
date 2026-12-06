@@ -36,3 +36,24 @@
     --color-surface: #242427;
     --shadow-card: 0 20px 45px -12px rgb(0 0 0 / 0.7);
 }
+
+/* One focus ring for everything: accent colour (red in light, blue in dark) with a soft glow. */
+@layer base {
+  /* Set on every element, so colour transitions don't fade the ring in from the text colour. */
+  * {
+    outline-color: var(--color-accent);
+  }
+
+  /* Gives the ring rounded corners on elements without their own (text links); rounded-* utilities still win. */
+  :focus-visible {
+    border-radius: var(--radius-lg);
+  }
+}
+
+/* Outside the layers so it also wins over utilities such as the cards' shadow. */
+:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-offset: 3px;
+  box-shadow: 0 0 14px 3px color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
