@@ -9,10 +9,10 @@ const spread = [
 ];
 
 // Hero visual: the project screenshots stacked like cards. They float slowly, fan out and get colour on hover,
-// and the whole stack links to the projects section.
+// and the whole stack links to the projects section. Hidden on mobile (no hover there); lazy, so phones skip the download.
 export default function ProjectFan() {
   return (
-    <a href="#projects" aria-label="See my work" className="group relative grid h-64 place-items-center md:h-80">
+    <a href="#projects" aria-label="See my work" className="group relative hidden h-80 place-items-center md:grid">
       {projects.slice(0, spread.length).map((project, i) => (
         <span
           key={project.slug}
@@ -21,6 +21,7 @@ export default function ProjectFan() {
           <img
             src={project.image}
             alt=""
+            loading="lazy"
             style={{ animationDelay: `${i * 0.5}s` }}
             className="block aspect-video w-full animate-float rounded-lg object-cover object-top shadow-card grayscale transition-[filter] duration-500 group-hover:grayscale-0 motion-reduce:animate-none"
           />

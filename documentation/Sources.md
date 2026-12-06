@@ -8,7 +8,7 @@ Sources and assets used in the Portfolio 2 project, with their overall purpose.
 | stianrostad.no by Stian Rostad | [Live site](https://www.stianrostad.no) · private repository | Colours, fonts, light/dark theme, button sweep effect, header design, skills list, and the contact form fields, rules and messages. |
 | Portfolio 1 by Stian Rostad | [Github Repo](https://github.com/stiansame/portfolio1) | The original portfolio this assignment upgrades; project texts, structure, the light/dark slider toggle and the floating corner links. |
 | Holidaze by Stian Rostad | [Live site](https://holidaze-fed2-pe2-stiansame.netlify.app/) · [Github Repo](https://github.com/stiansame/fed2_pe2_holidaze) | Vite, ESLint and Netlify configuration; README and documentation layout; project text and screenshot for Holidaze. |
-| Indian Type Foundry | [Poppins](https://fonts.google.com/specimen/Poppins) · Google Fonts | Interface typeface. |
+| Indian Type Foundry | [Poppins](https://fonts.google.com/specimen/Poppins) · Google Fonts | Interface typeface. The latin woff2 files (400, 600, 700) are served from `public/fonts` under the SIL Open Font License 1.1 (`public/fonts/OFL.txt`). |
 | React | [Documentation](https://react.dev/learn) | Components, state and user interactions. |
 | React Router | [Documentation](https://reactrouter.com/start/declarative/routing) | Routing and navigation. |
 | Tailwind CSS | [Documentation](https://tailwindcss.com/docs) · [Dark mode](https://tailwindcss.com/docs/dark-mode) | Styling, responsive layouts and the light/dark theme. |
