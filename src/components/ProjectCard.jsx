@@ -7,9 +7,9 @@ export default function ProjectCard({ project, active }) {
   return (
     <Link
       to={`/projects/${slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-surface p-4 shadow-card dark:border dark:border-accent/60"
+      className="group flex h-full flex-col overflow-hidden rounded-lg bg-surface p-4 shadow-card dark:border dark:border-accent/60"
     >
-      <div className="mb-4 overflow-hidden rounded-xl">
+      <div className="mb-4 overflow-hidden rounded-lg">
         <img
           src={image}
           alt={imageAlt}

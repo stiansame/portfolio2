@@ -22,7 +22,7 @@ export default function ProjectFan() {
             src={project.image}
             alt=""
             style={{ animationDelay: `${i * 0.5}s` }}
-            className="block aspect-video w-full animate-float rounded-xl object-cover object-top shadow-card grayscale transition-[filter] duration-500 group-hover:grayscale-0 motion-reduce:animate-none"
+            className="block aspect-video w-full animate-float rounded-lg object-cover object-top shadow-card grayscale transition-[filter] duration-500 group-hover:grayscale-0 motion-reduce:animate-none"
           />
         </span>
       ))}

@@ -24,11 +24,13 @@ main.jsx                sets light/dark theme before the first render (system se
         │           ├── handleSubmit ── invalidFields, Netlify Forms
         │           └── clear
         │   └── ProjectPage
+        │       ├── usePageTitle
         │       ├── ExternalLink  live site, README and commit links
         │       ├── ShareButton
         │       │   └── share
         │       └── NotFound  when the slug is unknown (also any unknown URL)
-        │           └── useTyping
+        │           ├── useTyping
+        │           └── usePageTitle
         ├── Footer
         └── FloatingLinks
             └── GitHubLink
@@ -61,10 +63,11 @@ main.jsx                sets light/dark theme before the first render (system se
 | `invalidFields` | `src/components/ContactForm.jsx` | Returns the fields that break their rule. With `onlyFilled`, empty fields are skipped, so leaving a field shows only real mistakes. | – | `ContactForm`, `handleSubmit`, `ContactForm.test.js` |
 | `handleSubmit` | `src/components/ContactForm.jsx` | Validates all fields, then posts the form to Netlify Forms and shows a success or failure message. | `invalidFields` | `ContactForm` |
 | `clear` | `src/components/ContactForm.jsx` | Empties the fields and removes errors and status. | – | `ContactForm` |
-| `ProjectPage` | `src/pages/ProjectPage.jsx` | Article page for the project whose slug is in the URL: back link, course, title, summary, share button, image with caption, live site and README links (new tab), tech list, main text and, when the project has `improvements`, a "What I improved" section with commit links and before/after screenshots. Sets its own page title and description. Unknown slug shows `NotFound`. | `projects`, `ShareButton`, `ExternalLink`, `NotFound`, `buttonFilled`, `buttonOutline`, `sectionTitle` | `App` |
+| `ProjectPage` | `src/pages/ProjectPage.jsx` | Article page for the project whose slug is in the URL: back link, course, title, summary, share button, image with caption, live site and README links (new tab), tech list, main text and, when the project has `improvements`, a "What I improved" section with commit links and before/after screenshots. Sets its own page title and description. Unknown slug shows `NotFound`. | `projects`, `usePageTitle`, `ShareButton`, `ExternalLink`, `NotFound`, `buttonFilled`, `buttonOutline`, `sectionTitle` | `App` |
 | `ExternalLink` | `src/pages/ProjectPage.jsx` | Link that opens in a new tab with `rel="noopener noreferrer"` and says "(opens in new tab)" to screen readers. | – | `ProjectPage` |
 | `ShareButton` | `src/components/ShareButton.jsx` | Share / copy link button with a status message read out by screen readers. | `share` | `ProjectPage` |
 | `share` | `src/components/ShareButton.jsx` | Opens the phone's share menu when there is one; otherwise copies the page URL and shows "Link copied", or a hint to copy the address bar if the browser blocks the clipboard. | – | `ShareButton` |
-| `NotFound` | `src/pages/NotFound.jsx` | 404 page: a big 404 whose digits drop in (the 0 keeps tilting), a short message, a terminal box that types out `cd`, the error and `ls projects`, links to every project and a button home. Animations stop under reduced motion; screen readers get the full terminal text at once. | `useTyping`, `projects`, `projectNumber`, `buttonOutline` | `App`, `ProjectPage` |
+| `NotFound` | `src/pages/NotFound.jsx` | 404 page: a big 404 whose digits drop in (the 0 keeps tilting), a short message, a terminal box that types out `cd`, the error and `ls projects`, links to every project and a button home. Animations stop under reduced motion; screen readers get the full terminal text at once. | `useTyping`, `usePageTitle`, `projects`, `projectNumber`, `buttonOutline` | `App`, `ProjectPage` |
 | `useTyping` | `src/pages/NotFound.jsx` | Hook that returns a text typed out one character at a time, pausing at line ends. Shows all of it at once when the visitor prefers reduced motion. | – | `NotFound` |
+| `usePageTitle` | `src/usePageTitle.js` | Hook that sets the browser tab title while a page is shown and puts the previous one back when it closes. Used instead of a `<title>` element, which React would add next to the one in `index.html` (two titles is invalid HTML). | – | `ProjectPage`, `NotFound` |
 | `projectNumber` | `src/data/projects.js` | Two-digit project number for a list position: 0 → "01". | – | `ProjectCarousel`, `NotFound` |

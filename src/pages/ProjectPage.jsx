@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router";
 import ShareButton from "../components/ShareButton.jsx";
 import { projects } from "../data/projects.js";
 import { buttonFilled, buttonOutline, pageTitle, sectionTitle } from "../styles.js";
+import usePageTitle from "../usePageTitle.js";
 import NotFound from "./NotFound.jsx";
 
 // Link that opens in a new tab, and says so to screen readers.
@@ -18,6 +19,7 @@ function ExternalLink({ href, className, children }) {
 export default function ProjectPage() {
   const { slug } = useParams();
   const project = projects.find((p) => p.slug === slug);
+  usePageTitle(project ? `${project.title} – Stian Rostad` : "Page not found – Stian Rostad");
   if (!project) return <NotFound />;
 
   const { title, course, summary, image, imageAlt, imageCaption, liveUrl, readmeUrl, tech, body, improvements = [] } =
@@ -25,7 +27,6 @@ export default function ProjectPage() {
 
   return (
     <article className="mx-auto max-w-3xl">
-      <title>{`${title} – Stian Rostad`}</title>
       <meta name="description" content={summary} />
       <Link to="/#projects" className="text-sm font-semibold text-accent hover:underline">
         ← All projects
@@ -39,7 +40,7 @@ export default function ProjectPage() {
       </div>
 
       <figure className="mt-10">
-        <img src={image} alt={imageAlt} className="w-full rounded-xl shadow-card" />
+        <img src={image} alt={imageAlt} className="w-full rounded-lg shadow-card" />
         <figcaption className="mt-3 text-sm text-foreground/70 italic">{imageCaption}</figcaption>
       </figure>
 
@@ -83,7 +84,7 @@ export default function ProjectPage() {
                       ["After", after],
                     ].map(([label, src]) => (
                       <figure key={label}>
-                        <img src={src} alt={`${label}: ${text}`} className="w-full rounded-xl shadow-card" />
+                        <img src={src} alt={`${label}: ${text}`} className="w-full rounded-lg shadow-card" />
                         <figcaption className="mt-2 text-sm font-semibold">{label}</figcaption>
                       </figure>
                     ))}

@@ -1,19 +1,22 @@
 <!doctype html>
 <html lang="en" class="motion-safe:scroll-smooth">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stian Rostad – Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   </head>
   <body class="bg-background font-sans text-foreground">
     <div id="root"></div>
-    <!-- Lets Netlify Forms detect the React contact form when the site is deployed. -->
+    <!-- Lets Netlify Forms detect the React contact form when the site is deployed. Labelled so accessibility checkers pass. -->
     <form name="contact" netlify netlify-honeypot="bot-field" hidden>
-      <input name="name" /><input name="email" /><input name="subject" /><textarea name="message"></textarea>
-      <input name="bot-field" />
+      <label>Name <input name="name"></label>
+      <label>Email <input name="email"></label>
+      <label>Subject <input name="subject"></label>
+      <label>Message <textarea name="message"></textarea></label>
+      <label>Leave this empty <input name="bot-field"></label>
     </form>
     <script type="module" src="/src/main.jsx"></script>
   </body>
