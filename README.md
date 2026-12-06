@@ -103,7 +103,6 @@ Netlify builds from `main`. The root `netlify.toml` sets Node.js 24, runs lint, 
 ### The Bells & Whistles
 
 ✦ **Light and dark mode:** follows the system setting on the first visit and remembers the choice.  
-✦ **Shared design with stianrostad.no:** colours, typography and buttons follow the same style guide.  
 ✦ **Function documentation:** all project functions are described in the [Function reference](documentation/Function%20reference.md), including how they relate to one another.
 
 ## 🎨 Design and resources
