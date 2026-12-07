@@ -1,0 +1,404 @@
+[
+  {
+    "slug": "beer-bikes-boobs",
+    "page": "home",
+    "url": "https://beerbikesnboobs.netlify.app/",
+    "measuredAt": "2026-12-07T16:49:11.266Z",
+    "lighthouse": {
+      "runs": [
+        {
+          "performance": 52,
+          "accessibility": 87,
+          "bestPractices": 77,
+          "seo": 100
+        },
+        {
+          "performance": 68,
+          "accessibility": 87,
+          "bestPractices": 77,
+          "seo": 100
+        },
+        {
+          "performance": 69,
+          "accessibility": 87,
+          "bestPractices": 77,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 68,
+        "accessibility": 87,
+        "bestPractices": 77,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "errors": 7,
+      "contrastErrors": 0,
+      "alerts": 1,
+      "analyzedUrl": "https://beerbikesnboobs.netlify.app/"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/beer-bikes-boobs/before-home.jpg",
+      "bytes": 119884,
+      "quality": 80
+    }
+  },
+  {
+    "slug": "beer-bikes-boobs",
+    "page": "post",
+    "url": "https://beerbikesnboobs.netlify.app/post/index.html?id=251",
+    "measuredAt": "2026-12-07T16:50:04.653Z",
+    "lighthouse": {
+      "runs": [
+        {
+          "performance": 43,
+          "accessibility": 71,
+          "bestPractices": 77,
+          "seo": 91
+        },
+        {
+          "performance": 71,
+          "accessibility": 71,
+          "bestPractices": 77,
+          "seo": 91
+        },
+        {
+          "performance": 70,
+          "accessibility": 71,
+          "bestPractices": 77,
+          "seo": 91
+        }
+      ],
+      "median": {
+        "performance": 70,
+        "accessibility": 71,
+        "bestPractices": 77,
+        "seo": 91
+      }
+    },
+    "wave": {
+      "errors": 11,
+      "contrastErrors": 0,
+      "alerts": 2,
+      "analyzedUrl": "https://beerbikesnboobs.netlify.app/post/index.html?id=251"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/beer-bikes-boobs/before-post.jpg",
+      "bytes": 133806,
+      "quality": 80
+    }
+  },
+  {
+    "slug": "beer-bikes-boobs",
+    "page": "contact",
+    "url": "https://beerbikesnboobs.netlify.app/contact/",
+    "measuredAt": "2026-12-07T16:50:55.066Z",
+    "lighthouse": {
+      "runs": [
+        {
+          "performance": 76,
+          "accessibility": 79,
+          "bestPractices": 81,
+          "seo": 100
+        },
+        {
+          "performance": 76,
+          "accessibility": 79,
+          "bestPractices": 81,
+          "seo": 100
+        },
+        {
+          "performance": 75,
+          "accessibility": 79,
+          "bestPractices": 81,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 76,
+        "accessibility": 79,
+        "bestPractices": 81,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "errors": 13,
+      "contrastErrors": 0,
+      "alerts": 1,
+      "analyzedUrl": "https://beerbikesnboobs.netlify.app/contact/"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/beer-bikes-boobs/before-contact.jpg",
+      "bytes": 91580,
+      "quality": 80
+    }
+  },
+  {
+    "slug": "noroff-tradehub",
+    "page": "home",
+    "url": "https://fed2-sp2-auctionsite.netlify.app/#/",
+    "measuredAt": "2026-12-07T16:51:41.114Z",
+    "lighthouse": {
+      "runs": [
+        {
+          "performance": 80,
+          "accessibility": 98,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 78,
+          "accessibility": 98,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 63,
+          "accessibility": 98,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 78,
+        "accessibility": 98,
+        "bestPractices": 100,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "errors": 0,
+      "contrastErrors": 0,
+      "alerts": 0,
+      "analyzedUrl": "https://fed2-sp2-auctionsite.netlify.app/#/"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/noroff-tradehub/before-home.jpg",
+      "bytes": 83217,
+      "quality": 80
+    }
+  },
+  {
+    "slug": "noroff-tradehub",
+    "page": "listing",
+    "url": "https://fed2-sp2-auctionsite.netlify.app/#/listing/dd9dbf7d-df48-4960-b09b-45f0ecc2aba5",
+    "measuredAt": "2026-12-07T16:52:29.279Z",
+    "lighthouse": {
+      "runs": [
+        {
+          "performance": 75,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 75,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 75,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 75,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "errors": 0,
+      "contrastErrors": 0,
+      "alerts": 0,
+      "analyzedUrl": "https://fed2-sp2-auctionsite.netlify.app/#/listing/dd9dbf7d-df48-4960-b09b-45f0ecc2aba5"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/noroff-tradehub/before-listing.jpg",
+      "bytes": 50778,
+      "quality": 80
+    }
+  },
+  {
+    "slug": "noroff-tradehub",
+    "page": "login",
+    "url": "https://fed2-sp2-auctionsite.netlify.app/#/login",
+    "measuredAt": "2026-12-07T16:53:16.926Z",
+    "lighthouse": {
+      "runs": [
+        {
+          "performance": 92,
+          "accessibility": 95,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 90,
+          "accessibility": 95,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 90,
+          "accessibility": 95,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 90,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "errors": 0,
+      "contrastErrors": 0,
+      "alerts": 0,
+      "analyzedUrl": "https://fed2-sp2-auctionsite.netlify.app/#/login"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/noroff-tradehub/before-login.jpg",
+      "bytes": 61401,
+      "quality": 80
+    }
+  },
+  {
+    "slug": "frontend-shitposting",
+    "page": "login",
+    "url": "https://noroffsocialfrontendshitposting.netlify.app/login/index.html",
+    "measuredAt": "2026-12-07T16:54:02.261Z",
+    "lighthouse": {
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 99,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "errors": 0,
+      "contrastErrors": 0,
+      "alerts": 0,
+      "analyzedUrl": "https://noroffsocialfrontendshitposting.netlify.app/login/index.html"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/frontend-shitposting/before-login.jpg",
+      "bytes": 42681,
+      "quality": 80
+    }
+  },
+  {
+    "slug": "frontend-shitposting",
+    "page": "register",
+    "url": "https://noroffsocialfrontendshitposting.netlify.app/register/",
+    "measuredAt": "2026-12-07T17:06:57.022Z",
+    "lighthouse": {
+      "runs": [
+        {
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 99,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "errors": 0,
+      "contrastErrors": 0,
+      "alerts": 0,
+      "analyzedUrl": "https://noroffsocialfrontendshitposting.netlify.app/register/"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/frontend-shitposting/before-register.jpg",
+      "bytes": 41405,
+      "quality": 80
+    }
+  },
+  {
+    "slug": "frontend-shitposting",
+    "page": "feed",
+    "url": "https://noroffsocialfrontendshitposting.netlify.app/feed/index.html",
+    "measuredAt": "2026-12-07T17:06:12.094Z",
+    "note": "Logged in as test user in a dedicated Chrome profile; Lighthouse run with --port and --disable-storage-reset, not incognito.",
+    "lighthouse": {
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 85,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 100,
+          "accessibility": 85,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 100,
+          "accessibility": 85,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 85,
+        "bestPractices": 100,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "failed": "requires login"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/frontend-shitposting/before-feed.jpg",
+      "bytes": 90612
+    }
+  }
+]

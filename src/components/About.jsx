@@ -24,8 +24,8 @@ export default function About() {
         {/* Accent frame like the sketch, black and white until hover. The green dot on the frame says "I'm on". */}
         <figure className="group relative w-40 rounded-lg border-2 border-accent p-1.5 md:w-48">
           <img
-            src="/images/stian-rostad.jpg"
-            alt="Stian Rostad smiling, in a beige sweater against a mint green wall"
+            src="/images/stian_profil_bart_gtaInspirert_3.jpg"
+            alt="Illustrated portrait of Stian Rostad with a moustache, smiling with eyes closed, in a colourful shirt against a neon-lit beach street at sunset"
             width="800"
             height="800"
             loading="lazy"
