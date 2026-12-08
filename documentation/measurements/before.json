@@ -273,23 +273,27 @@
     "slug": "frontend-shitposting",
     "page": "login",
     "url": "https://noroffsocialfrontendshitposting.netlify.app/login/index.html",
-    "measuredAt": "2026-12-07T16:54:02.261Z",
+    "measuredAt": "2026-12-08T12:34:03.808Z",
+    "note": "Logged out: Lighthouse in a clean headless incognito Chrome; screenshot in a fresh Playwright context.",
     "lighthouse": {
       "runs": [
         {
-          "performance": 100,
-          "accessibility": 100,
-          "bestPractices": 100,
-          "seo": 100
-        },
-        {
+          "finalUrl": "https://noroffsocialfrontendshitposting.netlify.app/login/index.html",
           "performance": 99,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100
         },
         {
-          "performance": 98,
+          "finalUrl": "https://noroffsocialfrontendshitposting.netlify.app/login/index.html",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "finalUrl": "https://noroffsocialfrontendshitposting.netlify.app/login/index.html",
+          "performance": 99,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100
@@ -303,6 +307,7 @@
       }
     },
     "wave": {
+      "tool": "WAVE web report",
       "errors": 0,
       "contrastErrors": 0,
       "alerts": 0,
@@ -316,70 +321,28 @@
   },
   {
     "slug": "frontend-shitposting",
-    "page": "register",
-    "url": "https://noroffsocialfrontendshitposting.netlify.app/register/",
-    "measuredAt": "2026-12-07T17:06:57.022Z",
-    "lighthouse": {
-      "runs": [
-        {
-          "performance": 99,
-          "accessibility": 100,
-          "bestPractices": 100,
-          "seo": 100
-        },
-        {
-          "performance": 100,
-          "accessibility": 100,
-          "bestPractices": 100,
-          "seo": 100
-        },
-        {
-          "performance": 99,
-          "accessibility": 100,
-          "bestPractices": 100,
-          "seo": 100
-        }
-      ],
-      "median": {
-        "performance": 99,
-        "accessibility": 100,
-        "bestPractices": 100,
-        "seo": 100
-      }
-    },
-    "wave": {
-      "errors": 0,
-      "contrastErrors": 0,
-      "alerts": 0,
-      "analyzedUrl": "https://noroffsocialfrontendshitposting.netlify.app/register/"
-    },
-    "screenshot": {
-      "path": "public/images/improvements/frontend-shitposting/before-register.jpg",
-      "bytes": 41405,
-      "quality": 80
-    }
-  },
-  {
-    "slug": "frontend-shitposting",
     "page": "feed",
     "url": "https://noroffsocialfrontendshitposting.netlify.app/feed/index.html",
-    "measuredAt": "2026-12-07T17:06:12.094Z",
-    "note": "Logged in as test user in a dedicated Chrome profile; Lighthouse run with --port and --disable-storage-reset, not incognito.",
+    "measuredAt": "2026-12-08T13:07:00.455Z",
+    "note": "Logged in as test user test4stian in a dedicated Chrome profile; Lighthouse run with --port=9333 and --disable-storage-reset, not incognito.",
     "lighthouse": {
       "runs": [
         {
+          "finalUrl": "https://noroffsocialfrontendshitposting.netlify.app/feed/index.html",
           "performance": 100,
           "accessibility": 85,
           "bestPractices": 100,
           "seo": 100
         },
         {
+          "finalUrl": "https://noroffsocialfrontendshitposting.netlify.app/feed/index.html",
           "performance": 100,
           "accessibility": 85,
           "bestPractices": 100,
           "seo": 100
         },
         {
+          "finalUrl": "https://noroffsocialfrontendshitposting.netlify.app/feed/index.html",
           "performance": 100,
           "accessibility": 85,
           "bestPractices": 100,
@@ -393,12 +356,65 @@
         "seo": 100
       }
     },
-    "wave": {
-      "failed": "requires login"
-    },
     "screenshot": {
       "path": "public/images/improvements/frontend-shitposting/before-feed.jpg",
-      "bytes": 90612
+      "bytes": 90713,
+      "quality": 80
+    },
+    "wave": {
+      "tool": "WAVE browser extension (WebAIM)",
+      "errors": 15,
+      "contrastErrors": 1,
+      "alerts": 1
+    }
+  },
+  {
+    "slug": "frontend-shitposting",
+    "page": "profile",
+    "url": "https://noroffsocialfrontendshitposting.netlify.app/profile/",
+    "measuredAt": "2026-12-08T13:07:36.984Z",
+    "note": "Logged in as test user test4stian in a dedicated Chrome profile; Lighthouse run with --port=9333 and --disable-storage-reset, not incognito.",
+    "lighthouse": {
+      "runs": [
+        {
+          "finalUrl": "https://noroffsocialfrontendshitposting.netlify.app/profile/",
+          "performance": 100,
+          "accessibility": 86,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "finalUrl": "https://noroffsocialfrontendshitposting.netlify.app/profile/",
+          "performance": 100,
+          "accessibility": 86,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "finalUrl": "https://noroffsocialfrontendshitposting.netlify.app/profile/",
+          "performance": 100,
+          "accessibility": 86,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 86,
+        "bestPractices": 100,
+        "seo": 100
+      }
+    },
+    "screenshot": {
+      "path": "public/images/improvements/frontend-shitposting/before-profile.jpg",
+      "bytes": 41827,
+      "quality": 80
+    },
+    "wave": {
+      "tool": "WAVE browser extension (WebAIM)",
+      "errors": 1,
+      "contrastErrors": 3,
+      "alerts": 0
     }
   }
 ]
