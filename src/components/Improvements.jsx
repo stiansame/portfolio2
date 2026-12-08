@@ -65,6 +65,12 @@ const icons = {
       <rect x="8" y="2" width="14" height="14" rx="2" />
     </>
   ),
+  gauge: (
+    <>
+      <path d="m12 14 4-4" />
+      <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+    </>
+  ),
 };
 
 /** The first 7 characters of the hash at the end of a GitHub commit URL. */

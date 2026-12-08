@@ -149,6 +149,15 @@ export const projects = [
         icon: "images",
         source: "own",
       },
+      {
+        title: "Faster pages: no render-blocking icons, imports or layout shift",
+        problem: "Not from the feedback. Lighthouse gave the improved site 67 for performance on the home page. The Font Awesome kit blocked rendering, the stylesheets loaded each other through a chain of @import, the post page jumped when the post loaded, and the images were larger than they are shown.",
+        solution: "The icons are one SVG sprite used with <use> instead of the Font Awesome kit. Every stylesheet has its own link tag, Hotjar loads after the page, the images are WebP with sizes and lazy loading, and _headers lets the browser cache fonts, icons and images. The header logo and the post keep their space while they load, so nothing shifts. Performance went from 67 to 95 on the home page, 67 to 93 on a post and 78 to 97 on contact.",
+        commitUrl: "https://github.com/stiansame/project-exam-1-stiansame/commit/6de5e00",
+        icon: "gauge",
+        source: "own",
+        metric: "Performance 67 → 95 on home",
+      },
     ],
   },
   {
