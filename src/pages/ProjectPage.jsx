@@ -113,10 +113,10 @@ export default function ProjectPage() {
       id: "before-after",
       label: "Before and after",
       content: (
-        <>
+        <div className="mx-auto max-w-prose">
           {versions && <Versions {...versions} />}
           {measurements.length > 0 && <Measurements rows={measurements} />}
-        </>
+        </div>
       ),
     });
   }
@@ -166,7 +166,7 @@ export default function ProjectPage() {
         ))}
       </ul>
 
-      <div className="mt-8 max-w-prose space-y-5 leading-relaxed">
+      <div className="mx-auto mt-8 max-w-prose space-y-5 leading-relaxed">
         {body.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
