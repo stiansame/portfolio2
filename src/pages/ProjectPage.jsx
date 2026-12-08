@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router";
 import BeforeAfterSlider from "../components/BeforeAfterSlider.jsx";
+import GitHubLink from "../components/GitHubLink.jsx";
 import ShareButton from "../components/ShareButton.jsx";
 import Tabs from "../components/Tabs.jsx";
 import { measurementsFor } from "../data/measurements.js";
@@ -94,6 +95,9 @@ function Measurements({ rows }) {
   );
 }
 
+/** The first 7 characters of the hash at the end of a GitHub commit URL. */
+const shortHash = (commitUrl) => commitUrl.split("/").pop().slice(0, 7);
+
 // "What I improved": the feedback, what I did and the commit for each improvement.
 function Improvements({ items }) {
   return (
@@ -111,9 +115,13 @@ function Improvements({ items }) {
               <dd>{solution}</dd>
             </div>
           </dl>
-          <ExternalLink href={commitUrl} className="mt-2 inline-block font-semibold text-accent hover:underline">
-            See the commit on GitHub
-          </ExternalLink>
+          <GitHubLink
+            href={commitUrl}
+            label={`Commit ${shortHash(commitUrl)} on GitHub: ${title} (opens in new tab)`}
+            className="mt-2 inline-flex items-center gap-2 font-semibold text-accent hover:underline"
+          >
+            Commit {shortHash(commitUrl)}
+          </GitHubLink>
         </li>
       ))}
     </ol>
