@@ -113,10 +113,10 @@ export default function ProjectPage() {
       id: "before-after",
       label: "Before and after",
       content: (
-        <div className="mx-auto max-w-prose">
+        <>
           {versions && <Versions {...versions} />}
           {measurements.length > 0 && <Measurements rows={measurements} />}
-        </div>
+        </>
       ),
     });
   }
@@ -127,15 +127,18 @@ export default function ProjectPage() {
   return (
     <article>
       <meta name="description" content={summary} />
-      <Link to="/#projects" className="text-sm font-semibold text-accent hover:underline">
-        ← All projects
-      </Link>
+      {/* One centred column for everything but the image at the top, which uses the full width. */}
+      <div className="mx-auto max-w-prose">
+        <Link to="/#projects" className="text-sm font-semibold text-accent hover:underline">
+          ← All projects
+        </Link>
 
-      <p className="mt-8 text-sm font-semibold text-accent">{course}</p>
-      <h1 className={`${pageTitle} mt-1`}>{title}</h1>
-      <p className="mt-4 max-w-prose text-lg leading-relaxed">{summary}</p>
-      <div className="mt-6">
-        <ShareButton title={title} />
+        <p className="mt-8 text-sm font-semibold text-accent">{course}</p>
+        <h1 className={`${pageTitle} mt-1`}>{title}</h1>
+        <p className="mt-4 text-lg leading-relaxed">{summary}</p>
+        <div className="mt-6">
+          <ShareButton title={title} />
+        </div>
       </div>
 
       <div className="mt-10">
@@ -149,41 +152,43 @@ export default function ProjectPage() {
         )}
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-3">
-        <ExternalLink href={liveUrl} className={buttonFilled}>
-          View live site
-        </ExternalLink>
-        <ExternalLink href={readmeUrl} className={buttonOutline}>
-          Read the README
-        </ExternalLink>
+      <div className="mx-auto max-w-prose">
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ExternalLink href={liveUrl} className={buttonFilled}>
+            View live site
+          </ExternalLink>
+          <ExternalLink href={readmeUrl} className={buttonOutline}>
+            Read the README
+          </ExternalLink>
+        </div>
+
+        <ul className="mt-8 flex flex-wrap gap-2" aria-label="Built with">
+          {tech.map((t) => (
+            <li key={t} className="rounded-lg border-2 border-accent px-3 py-1 text-sm font-semibold">
+              {t}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8 space-y-5 leading-relaxed">
+          {body.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+
+        {tabs.length > 1 && (
+          <section className="mt-16">
+            <h2 className="sr-only">Before and after, and what I improved</h2>
+            <Tabs label="Project improvements" tabs={tabs} />
+          </section>
+        )}
+        {tabs.length === 1 && (
+          <section className="mt-16">
+            <h2 className={sectionTitle}>{tabs[0].label}</h2>
+            {tabs[0].content}
+          </section>
+        )}
       </div>
-
-      <ul className="mt-8 flex flex-wrap gap-2" aria-label="Built with">
-        {tech.map((t) => (
-          <li key={t} className="rounded-lg border-2 border-accent px-3 py-1 text-sm font-semibold">
-            {t}
-          </li>
-        ))}
-      </ul>
-
-      <div className="mx-auto mt-8 max-w-prose space-y-5 leading-relaxed">
-        {body.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </div>
-
-      {tabs.length > 1 && (
-        <section className="mt-16">
-          <h2 className="sr-only">Before and after, and what I improved</h2>
-          <Tabs label="Project improvements" tabs={tabs} />
-        </section>
-      )}
-      {tabs.length === 1 && (
-        <section className="mt-16">
-          <h2 className={sectionTitle}>{tabs[0].label}</h2>
-          {tabs[0].content}
-        </section>
-      )}
     </article>
   );
 }

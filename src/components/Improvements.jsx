@@ -90,7 +90,7 @@ const sources = {
 export default function Improvements({ items }) {
   return (
     // The cards are as wide as the text above. The line runs through the centre of the number circles: inside the column on mobile (size-8), in the left margin from sm (size-10).
-    <ol className="relative mx-auto max-w-prose space-y-6 before:absolute before:inset-y-0 before:left-[15px] before:w-0.5 before:bg-accent/30 sm:space-y-8 sm:before:-left-[45px]">
+    <ol className="relative space-y-6 before:absolute before:inset-y-0 before:left-[15px] before:w-0.5 before:bg-accent/30 sm:space-y-8 sm:before:-left-[45px]">
       {items.map(({ title, problem, solution, commitUrl, icon, source, metric }, i) => (
         <li key={commitUrl} className="relative pl-11 sm:pl-0">
           {/* The list numbers the items for screen readers; the circle only shows the number. */}
