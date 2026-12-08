@@ -35,15 +35,22 @@ describe.each(projects)("$title", (project) => {
     expect(improvedUrl).not.toBe(originalUrl);
   });
 
-  test("improvements have a title, feedback, a solution, a commit link in the project's own repository and both or no screenshots", () => {
-    for (const { title, problem, solution, commitUrl, before, after } of project.improvements ?? []) {
+  test("before/after pair has both screenshots, valid images, alt text and a caption", () => {
+    if (!project.beforeAfter) return;
+    const { before, after, alt, caption } = project.beforeAfter;
+    [before, after].forEach(expectValidImage);
+    expect(before).not.toBe(after);
+    expect(alt).toBeTruthy();
+    expect(caption).toBeTruthy();
+  });
+
+  test("improvements have a title, feedback, a solution and a commit link in the project's own repository", () => {
+    for (const { title, problem, solution, commitUrl } of project.improvements ?? []) {
       expect(title).toBeTruthy();
       expect(problem).toBeTruthy();
       expect(solution).toBeTruthy();
       if (project.versions) expect(commitUrl).toContain(`/stiansame/${project.versions.repo}/commit/`);
       expect(commitUrl).toMatch(/^https:\/\/github\.com\/stiansame\/[^/]+\/commit\/[0-9a-f]{7,40}$/);
-      expect(Boolean(before)).toBe(Boolean(after));
-      if (before) [before, after].forEach(expectValidImage);
     }
   });
 });

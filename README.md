@@ -46,8 +46,9 @@ Open the local URL printed by Vite.
 
 The tests use [Vitest](https://vitest.dev/guide/) and also run on every Netlify build, so a broken rule stops the deploy.
 
-- `src/projects.test.js` checks the project data against the assignment limits: every teaser is 130 characters or fewer, every image is webp, png or jpeg and 200 KB or smaller, no required field is missing and every slug is unique. For each improvement it checks the GitHub commit link and that before/after screenshots come in pairs within the size limit.
+- `src/projects.test.js` checks the project data against the assignment limits: every teaser is 130 characters or fewer, every image is webp, png or jpeg and 200 KB or smaller, no required field is missing and every slug is unique. For each improvement it checks the GitHub commit link, and a project's before/after pair must have both screenshots within the size limit, alt text and a caption.
 - `src/components/ContactForm.test.js` checks the contact form validation: valid input, an invalid e-mail address, and empty fields while typing versus on submit.
+- `src/components/Tabs.test.js` checks the keyboard support of the tabs on the project page: Left and Right wrap around, Home and End go to the first and last tab.
 
 ## ✅ Verify locally
 

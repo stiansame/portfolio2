@@ -4,7 +4,12 @@ import { useState } from "react";
  * Two screenshots on top of each other. A range input sets how much of the "before" image shows,
  * so the slider works with mouse, touch and the arrow keys, and screen readers announce the value.
  */
-export default function BeforeAfterSlider({ before, after, alt }) {
+export default function BeforeAfterSlider({
+  before,
+  after,
+  alt,
+  caption = "Drag the slider, or use the arrow keys, to compare before and after.",
+}) {
   const [position, setPosition] = useState(50);
 
   return (
@@ -40,7 +45,7 @@ export default function BeforeAfterSlider({ before, after, alt }) {
           className="absolute inset-0 size-full cursor-ew-resize opacity-0"
         />
       </div>
-      <figcaption className="mt-2 text-sm text-foreground/70">Drag the slider, or use the arrow keys, to compare before and after.</figcaption>
+      <figcaption className="mt-2 text-sm text-foreground/70">{caption}</figcaption>
     </figure>
   );
 }

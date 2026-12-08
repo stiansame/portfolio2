@@ -1,8 +1,9 @@
 // All project content. Teaser cards and article pages both read from here; src/projects.test.js checks the limits.
 // Optional per project:
 // - versions: { repo, originalUrl, improvedUrl }. The graded code is the tag `innlevert`; the article page builds the GitHub links from repo.
-// - improvements: [{ title, problem, solution, commitUrl, before, after }], shown as "What I improved".
-//   problem is the feedback (or finding), solution what I did. before/after are screenshot paths (both or neither), shown in a slider.
+// - beforeAfter: { before, after, alt, caption }: two screenshot paths shown in a slider in place of the main image.
+// - improvements: [{ title, problem, solution, commitUrl }], shown in the "What I improved" tab.
+//   problem is the feedback (or finding), solution what I did.
 // Measurements come from documentation/measurements/ through src/data/measurements.js.
 // src/projects.test.js checks links and image sizes.
 // Images: 16:9 screenshots (top of the page), JPEG under 200 KB. Beer, Bikes & Boobs still uses the old screenshot from Portfolio 1.
@@ -63,6 +64,12 @@ export const projects = [
     image: "/images/beer-bikes-boobs.jpg",
     imageAlt: "The Beer, Bikes & Boobs blog home page with the latest posts",
     imageCaption: "The home page, with the latest posts from WordPress.",
+    beforeAfter: {
+      before: "/images/improvements/beer-bikes-boobs/before-post.jpg",
+      after: "/images/improvements/beer-bikes-boobs/after-post.jpg",
+      alt: "the post page of the blog",
+      caption: "The post page before and after the visual upgrade. Drag the slider to compare.",
+    },
     liveUrl: "https://beerbikesnboobs.netlify.app/",
     readmeUrl: "https://github.com/stiansame/project-exam-1-stiansame#readme",
     versions: {
@@ -81,16 +88,12 @@ export const projects = [
         problem: "Submitting an invalid form showed only the browser's pop-up for the e-mail field. The other rules only appeared after fixing that one, the warnings were not red, and after a valid send the fields just cleared with no message.",
         solution: "The form has novalidate, so the JavaScript checks all four fields on submit and shows every error at once, under its field. Errors are a contrast-checked red (#b00020) and linked to the field with aria-invalid and aria-describedby. A valid send shows a success message with role=\"status\". I also fixed a bug where the success message was removed right after it appeared.",
         commitUrl: "https://github.com/stiansame/project-exam-1-stiansame/commit/68647a8",
-        before: "/images/improvements/beer-bikes-boobs/before-contact.jpg",
-        after: "/images/improvements/beer-bikes-boobs/after-contact.jpg",
       },
       {
         title: "Missing form labels and other WAVE errors",
         problem: "The contact page had form fields without labels.",
         solution: "The contact form got visible labels, and the comment and reply forms got screen reader labels. WAVE also found icon links, the \"back to top\" link and the menu toggle without text, so they got an aria-label or hidden text. WAVE errors went from 7 to 0 on the home page, 11 to 0 on a post and 13 to 0 on contact.",
         commitUrl: "https://github.com/stiansame/project-exam-1-stiansame/commit/e1934d0",
-        before: "/images/improvements/beer-bikes-boobs/before-home.jpg",
-        after: "/images/improvements/beer-bikes-boobs/after-home.jpg",
       },
       {
         title: "Semantic HTML inside <main>",
@@ -121,8 +124,6 @@ export const projects = [
         problem: "Not from the feedback. The post text was small and did not sit on the ruled lines, so the notebook effect was lost.",
         solution: "One line unit drives the line height, the ruled lines and all vertical spacing, so the 14 px text sits on the lines on every screen size. Titles are handwritten (Just Another Hand), the category is a strip of pink washi tape, and the meta line (author, date and reading time) sits under the title. Post images and list images are polaroids with a white frame, a slight tilt and tape. The blog list and the post page share the look in css/notebook.css.",
         commitUrl: "https://github.com/stiansame/project-exam-1-stiansame/commit/4d5df84",
-        before: "/images/improvements/beer-bikes-boobs/before-post.jpg",
-        after: "/images/improvements/beer-bikes-boobs/after-post.jpg",
       },
       {
         title: "Step between images in the modal",

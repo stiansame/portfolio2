@@ -26,11 +26,13 @@ main.jsx                sets light/dark theme before the first render (system se
         │   └── ProjectPage
         │       ├── usePageTitle
         │       ├── ExternalLink  live site, README, version and commit links
-        │       ├── Versions      graded and improved version, compare link
-        │       ├── Measurements  Lighthouse and WAVE before → after
-        │       │   ├── measurementsFor ── summarise   (data/measurements.js)
-        │       │   └── beforeAfter
-        │       ├── BeforeAfterSlider  one per improvement with screenshots
+        │       ├── BeforeAfterSlider  in place of the main image when the project has a beforeAfter pair
+        │       ├── Tabs          "Before and after" and "What I improved" (tabAfterKey for the keys)
+        │       │   ├── Versions      graded and improved version, compare link
+        │       │   ├── Measurements  Lighthouse and WAVE before → after
+        │       │   │   ├── measurementsFor ── summarise   (data/measurements.js)
+        │       │   │   └── beforeAfter
+        │       │   └── Improvements  feedback, what I did and the commit
         │       ├── ShareButton
         │       │   └── share
         │       └── NotFound  when the slug is unknown (also any unknown URL)
@@ -47,7 +49,7 @@ main.jsx                sets light/dark theme before the first render (system se
 
 `src/data/measurements.js` reads the Lighthouse and WAVE results from `documentation/measurements/before.json` and, once it exists, `after.json`, so the numbers live in one place.
 
-`src/projects.test.js` checks the project data against the brief's limits and checks that every project with `versions` has before measurements. `ContactForm.test.js` tests `invalidFields`.
+`src/projects.test.js` checks the project data against the brief's limits and checks that every project with `versions` has before measurements. `ContactForm.test.js` tests `invalidFields`, and `Tabs.test.js` tests `tabAfterKey`.
 
 ## Functions
 
@@ -72,14 +74,17 @@ main.jsx                sets light/dark theme before the first render (system se
 | `invalidFields` | `src/components/ContactForm.jsx` | Returns the fields that break their rule. With `onlyFilled`, empty fields are skipped, so leaving a field shows only real mistakes. | – | `ContactForm`, `handleSubmit`, `ContactForm.test.js` |
 | `handleSubmit` | `src/components/ContactForm.jsx` | Validates all fields, then posts the form to Netlify Forms and shows a success or failure message. | `invalidFields` | `ContactForm` |
 | `clear` | `src/components/ContactForm.jsx` | Empties the fields and removes errors and status. | – | `ContactForm` |
-| `ProjectPage` | `src/pages/ProjectPage.jsx` | Article page for the project whose slug is in the URL: back link, course, title, summary, share button, image with caption, live site and README links (new tab), tech list and main text. When the project has `versions` it adds "Before and after" and "Measured results"; when it has `improvements` it adds "What I improved", each with feedback, solution, commit link and a before/after slider. Sets its own page title and description. Unknown slug shows `NotFound`. | `projects`, `measurementsFor`, `usePageTitle`, `ShareButton`, `ExternalLink`, `Versions`, `Measurements`, `BeforeAfterSlider`, `NotFound`, `buttonFilled`, `buttonOutline`, `sectionTitle` | `App` |
+| `ProjectPage` | `src/pages/ProjectPage.jsx` | Article page for the project whose slug is in the URL: back link, course, title, summary, share button, the main image with caption (or a before/after slider when the project has `beforeAfter`), live site and README links (new tab), tech list and main text, all always visible. Below that, two tabs: "Before and after" (`versions` and "Measured results") and "What I improved" (`improvements`). Only parts the project has become tabs; a single part is shown under its own heading, and a project with none shows neither. Sets its own page title and description. Unknown slug shows `NotFound`. | `projects`, `measurementsFor`, `usePageTitle`, `ShareButton`, `ExternalLink`, `Versions`, `Measurements`, `Improvements`, `Tabs`, `BeforeAfterSlider`, `NotFound`, `buttonFilled`, `buttonOutline`, `sectionTitle` | `App` |
 | `ExternalLink` | `src/pages/ProjectPage.jsx` | Link that opens in a new tab with `rel="noopener noreferrer"` and says "(opens in new tab)" to screen readers. | – | `ProjectPage` |
-| `Versions` | `src/pages/ProjectPage.jsx` | "Before and after": a card for the graded version (live site and the code at the `innlevert` tag) and one for the improved version (live site and the repository), plus a link to GitHub's compare view of every change from `innlevert` to `main`. | `ExternalLink`, `sectionTitle` | `ProjectPage` |
-| `Measurements` | `src/pages/ProjectPage.jsx` | "Measured results": a table with one row per measured page and performance, accessibility, WAVE errors and contrast errors as before → after. | `beforeAfter`, `sectionTitle` | `ProjectPage` |
+| `Versions` | `src/pages/ProjectPage.jsx` | First part of the "Before and after" tab: a card for the graded version (live site and the code at the `innlevert` tag) and one for the improved version (live site and the repository), plus a link to GitHub's compare view of every change from `innlevert` to `main`. | `ExternalLink` | `ProjectPage` |
+| `Improvements` | `src/pages/ProjectPage.jsx` | The "What I improved" tab: one item per improvement with the feedback, what I did and a link to the commit. | `ExternalLink` | `ProjectPage` |
+| `Measurements` | `src/pages/ProjectPage.jsx` | "Measured results", in the "Before and after" tab: a table with one row per measured page and performance, accessibility, WAVE errors and contrast errors as before → after. | `beforeAfter`, `subtitle` | `ProjectPage` |
 | `beforeAfter` | `src/pages/ProjectPage.jsx` | Formats one table cell: "68 → 81", or only the before value until the after value exists. A missing value shows as a dash. | – | `Measurements` |
 | `measurementsFor` | `src/data/measurements.js` | Returns the before/after rows for one project, one per measured page. `after` is null until that page is measured on the improved site. | `summarise` | `ProjectPage`, `projects.test.js` |
 | `summarise` | `src/data/measurements.js` | Picks the numbers the page shows from one raw measurement: Lighthouse median for performance and accessibility, and WAVE errors and contrast errors. | – | `measurementsFor` |
-| `BeforeAfterSlider` | `src/components/BeforeAfterSlider.jsx` | Two screenshots on top of each other, with the before image cut off at the slider position. A transparent range input over the images drives it, so it works with mouse, touch and arrow keys and screen readers announce the value. Shows a focus outline when the slider has keyboard focus. | – | `ProjectPage` |
+| `BeforeAfterSlider` | `src/components/BeforeAfterSlider.jsx` | Two screenshots on top of each other, with the before image cut off at the slider position. A transparent range input over the images drives it, so it works with mouse, touch and arrow keys and screen readers announce the value. Shows a focus outline when the slider has keyboard focus. `caption` replaces the default caption. Used once per project, in place of the main image. | – | `ProjectPage` |
+| `Tabs` | `src/components/Tabs.jsx` | Accessible tabs (WAI-ARIA tabs pattern): a `tablist` of `tab` buttons with `aria-selected`, `aria-controls` and roving `tabindex`, and one `tabpanel` per tab labelled by its tab. The first tab is selected; Left/Right, Home and End move between tabs and select them. | `tabAfterKey` | `ProjectPage` |
+| `tabAfterKey` | `src/components/Tabs.jsx` | Returns the tab a key moves to: Left/Right wrap around, Home and End go to the first and last, any other key gives null. | – | `Tabs`, `Tabs.test.js` |
 | `ShareButton` | `src/components/ShareButton.jsx` | Share / copy link button with a status message read out by screen readers. | `share` | `ProjectPage` |
 | `share` | `src/components/ShareButton.jsx` | Opens the phone's share menu when there is one; otherwise copies the page URL and shows "Link copied", or a hint to copy the address bar if the browser blocks the clipboard. | – | `ShareButton` |
 | `NotFound` | `src/pages/NotFound.jsx` | 404 page: a big 404 whose digits drop in (the 0 keeps tilting), a short message, a terminal box that types out `cd`, the error and `ls projects`, links to every project and a button home. Animations stop under reduced motion; screen readers get the full terminal text at once. | `useTyping`, `usePageTitle`, `projects`, `projectNumber`, `buttonOutline` | `App`, `ProjectPage` |
