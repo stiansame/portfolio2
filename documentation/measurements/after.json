@@ -3,11 +3,11 @@
     "slug": "beer-bikes-boobs",
     "page": "home",
     "url": "https://pe1-stianrostad-beer-bikes-boobs-v2.netlify.app/",
-    "measuredAt": "2026-12-08T19:34:33.660Z",
+    "measuredAt": "2026-12-08T19:53:35.994Z",
     "lighthouse": {
       "runs": [
         {
-          "performance": 97,
+          "performance": 98,
           "accessibility": 100,
           "bestPractices": 81,
           "seo": 100
@@ -19,14 +19,14 @@
           "seo": 100
         },
         {
-          "performance": 94,
+          "performance": 96,
           "accessibility": 100,
           "bestPractices": 81,
           "seo": 100
         }
       ],
       "median": {
-        "performance": 94,
+        "performance": 96,
         "accessibility": 100,
         "bestPractices": 81,
         "seo": 100
@@ -48,32 +48,32 @@
     "slug": "beer-bikes-boobs",
     "page": "post",
     "url": "https://pe1-stianrostad-beer-bikes-boobs-v2.netlify.app/post/index.html?id=251",
-    "measuredAt": "2026-12-08T19:35:25.572Z",
+    "measuredAt": "2026-12-08T19:52:35.045Z",
     "lighthouse": {
       "runs": [
         {
-          "performance": 77,
+          "performance": 75,
           "accessibility": 100,
-          "bestPractices": 77,
+          "bestPractices": 81,
           "seo": 100
         },
         {
-          "performance": 93,
+          "performance": 90,
           "accessibility": 100,
-          "bestPractices": 77,
+          "bestPractices": 81,
           "seo": 100
         },
         {
-          "performance": 93,
+          "performance": 91,
           "accessibility": 100,
-          "bestPractices": 77,
+          "bestPractices": 81,
           "seo": 100
         }
       ],
       "median": {
-        "performance": 93,
+        "performance": 90,
         "accessibility": 100,
-        "bestPractices": 77,
+        "bestPractices": 81,
         "seo": 100
       }
     },
