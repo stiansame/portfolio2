@@ -2,8 +2,9 @@
 // Optional per project:
 // - versions: { repo, originalUrl, improvedUrl }. The graded code is the tag `innlevert`; the article page builds the GitHub links from repo.
 // - beforeAfter: { before, after, alt, caption }: two screenshot paths shown in a slider in place of the main image.
-// - improvements: [{ title, problem, solution, commitUrl }], shown in the "What I improved" tab.
-//   problem is the feedback (or finding), solution what I did.
+// - improvements: [{ title, problem, solution, commitUrl, icon, source, metric }], shown in the "What I improved" tab.
+//   problem is the feedback (or finding), solution what I did. icon is a key in components/Improvements.jsx,
+//   source is "feedback" or "own", and the optional metric is a measured before → after shown as a chip.
 // Measurements come from documentation/measurements/ through src/data/measurements.js.
 // src/projects.test.js checks links and image sizes.
 // Images: 16:9 screenshots (top of the page), JPEG under 200 KB. Beer, Bikes & Boobs still uses the old screenshot from Portfolio 1.
@@ -88,48 +89,65 @@ export const projects = [
         problem: "Submitting an invalid form showed only the browser's pop-up for the e-mail field. The other rules only appeared after fixing that one, the warnings were not red, and after a valid send the fields just cleared with no message.",
         solution: "The form has novalidate, so the JavaScript checks all four fields on submit and shows every error at once, under its field. Errors are a contrast-checked red (#b00020) and linked to the field with aria-invalid and aria-describedby. A valid send shows a success message with role=\"status\". I also fixed a bug where the success message was removed right after it appeared.",
         commitUrl: "https://github.com/stiansame/project-exam-1-stiansame/commit/68647a8",
+        icon: "form",
+        source: "feedback",
       },
       {
         title: "Missing form labels and other WAVE errors",
         problem: "The contact page had form fields without labels.",
         solution: "The contact form got visible labels, and the comment and reply forms got screen reader labels. WAVE also found icon links, the \"back to top\" link and the menu toggle without text, so they got an aria-label or hidden text. WAVE errors went from 7 to 0 on the home page, 11 to 0 on a post and 13 to 0 on contact.",
         commitUrl: "https://github.com/stiansame/project-exam-1-stiansame/commit/e1934d0",
+        icon: "accessibility",
+        source: "feedback",
+        metric: "WAVE errors 13 → 0 on contact",
       },
       {
         title: "Semantic HTML inside <main>",
         problem: "Use <section>, <article> and <aside> inside <main> for better semantics.",
         solution: "Five pages now use <section> for page parts, <article> for each post and comment and <aside> for the sidebar. The JavaScript that builds posts also creates <article> elements.",
         commitUrl: "https://github.com/stiansame/project-exam-1-stiansame/commit/8c6c8a8",
+        icon: "code",
+        source: "feedback",
       },
       {
         title: "Load fonts from CSS, not from links in <head>",
         problem: "Import the font family through CSS for fewer links in <head>.",
         solution: "I went one step further and self-host the fonts. The 8 woff2 files are in /fonts and loaded with @font-face in css/fonts.css, so there are no Google Fonts links and no requests to a third party. The licences are in fonts/LICENSES.txt.",
         commitUrl: "https://github.com/stiansame/project-exam-1-stiansame/commit/eb4a6dc",
+        icon: "type",
+        source: "feedback",
       },
       {
         title: "CSS variables in their own file",
         problem: "Move the CSS variables into their own variables.css.",
         solution: "All shared colours and sizes are in css/variables.css, imported first in style.css. The accent colour and the new error and success colours use the variables.",
         commitUrl: "https://github.com/stiansame/project-exam-1-stiansame/commit/c8b9529",
+        icon: "palette",
+        source: "feedback",
       },
       {
         title: "One utility for API errors",
         problem: "Show errors for fetchSingle.js too, and make a utility that takes error.message and builds the HTML.",
         solution: "renderError(container, error, intro) in js/ui/message.js shows a friendly first line plus the error message. It is built with DOM methods, so the message is shown as text and never parsed as HTML. It is used at all 7 places where an API call can fail, including fetchSingle.js. Every fetch now also checks response.ok, and two bugs found on the way were fixed.",
         commitUrl: "https://github.com/stiansame/project-exam-1-stiansame/commit/feedc68",
+        icon: "alert",
+        source: "feedback",
       },
       {
         title: "Visual upgrade: notebook pages and polaroids",
         problem: "Not from the feedback. The post text was small and did not sit on the ruled lines, so the notebook effect was lost.",
         solution: "One line unit drives the line height, the ruled lines and all vertical spacing, so the 14 px text sits on the lines on every screen size. Titles are handwritten (Just Another Hand), the category is a strip of pink washi tape, and the meta line (author, date and reading time) sits under the title. Post images and list images are polaroids with a white frame, a slight tilt and tape. The blog list and the post page share the look in css/notebook.css.",
         commitUrl: "https://github.com/stiansame/project-exam-1-stiansame/commit/4d5df84",
+        icon: "sparkles",
+        source: "own",
       },
       {
         title: "Step between images in the modal",
         problem: "Not from the feedback. To see the next image, the reader had to close the modal and click a new one.",
         solution: "The modal has previous and next buttons, arrow key support, swipe on touch screens and a counter such as \"3 / 6\". They are only shown when the post has more than one image. The modal shows the full-size file and has dialog semantics.",
         commitUrl: "https://github.com/stiansame/project-exam-1-stiansame/commit/c5b16f0",
+        icon: "images",
+        source: "own",
       },
     ],
   },

@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router";
 import BeforeAfterSlider from "../components/BeforeAfterSlider.jsx";
-import GitHubLink from "../components/GitHubLink.jsx";
+import Improvements from "../components/Improvements.jsx";
 import ShareButton from "../components/ShareButton.jsx";
 import Tabs from "../components/Tabs.jsx";
 import { measurementsFor } from "../data/measurements.js";
@@ -92,39 +92,6 @@ function Measurements({ rows }) {
         </table>
       </div>
     </section>
-  );
-}
-
-/** The first 7 characters of the hash at the end of a GitHub commit URL. */
-const shortHash = (commitUrl) => commitUrl.split("/").pop().slice(0, 7);
-
-// "What I improved": the feedback, what I did and the commit for each improvement.
-function Improvements({ items }) {
-  return (
-    <ol className="space-y-12">
-      {items.map(({ title, problem, solution, commitUrl }) => (
-        <li key={commitUrl}>
-          <h3 className="text-xl font-bold">{title}</h3>
-          <dl className="mt-3 max-w-prose space-y-3 leading-relaxed">
-            <div>
-              <dt className="font-semibold">Feedback</dt>
-              <dd>{problem}</dd>
-            </div>
-            <div>
-              <dt className="font-semibold">What I did</dt>
-              <dd>{solution}</dd>
-            </div>
-          </dl>
-          <GitHubLink
-            href={commitUrl}
-            label={`Commit ${shortHash(commitUrl)} on GitHub: ${title} (opens in new tab)`}
-            className="mt-2 inline-flex items-center gap-2 font-semibold text-accent hover:underline"
-          >
-            Commit {shortHash(commitUrl)}
-          </GitHubLink>
-        </li>
-      ))}
-    </ol>
   );
 }
 

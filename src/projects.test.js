@@ -44,11 +44,13 @@ describe.each(projects)("$title", (project) => {
     expect(caption).toBeTruthy();
   });
 
-  test("improvements have a title, feedback, a solution and a commit link in the project's own repository", () => {
-    for (const { title, problem, solution, commitUrl } of project.improvements ?? []) {
+  test("improvements have a title, feedback, a solution, a source, a commit link in the project's own repository and a before → after metric when present", () => {
+    for (const { title, problem, solution, commitUrl, source, metric } of project.improvements ?? []) {
       expect(title).toBeTruthy();
       expect(problem).toBeTruthy();
       expect(solution).toBeTruthy();
+      expect(["feedback", "own"]).toContain(source);
+      if (metric) expect(metric).toMatch(/\d+ → \d+/);
       if (project.versions) expect(commitUrl).toContain(`/stiansame/${project.versions.repo}/commit/`);
       expect(commitUrl).toMatch(/^https:\/\/github\.com\/stiansame\/[^/]+\/commit\/[0-9a-f]{7,40}$/);
     }
