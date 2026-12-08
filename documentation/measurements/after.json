@@ -1,0 +1,137 @@
+[
+  {
+    "slug": "beer-bikes-boobs",
+    "page": "home",
+    "url": "https://pe1-stianrostad-beer-bikes-boobs-v2.netlify.app/",
+    "measuredAt": "2026-12-08T19:53:35.994Z",
+    "lighthouse": {
+      "runs": [
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 81,
+          "seo": 100
+        },
+        {
+          "performance": 94,
+          "accessibility": 100,
+          "bestPractices": 81,
+          "seo": 100
+        },
+        {
+          "performance": 96,
+          "accessibility": 100,
+          "bestPractices": 81,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 96,
+        "accessibility": 100,
+        "bestPractices": 81,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "errors": 0,
+      "contrastErrors": 0,
+      "alerts": 1,
+      "analyzedUrl": "https://pe1-stianrostad-beer-bikes-boobs-v2.netlify.app/"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/beer-bikes-boobs/after-home.jpg",
+      "bytes": 119392,
+      "quality": 80
+    }
+  },
+  {
+    "slug": "beer-bikes-boobs",
+    "page": "post",
+    "url": "https://pe1-stianrostad-beer-bikes-boobs-v2.netlify.app/post/index.html?id=251",
+    "measuredAt": "2026-12-08T19:52:35.045Z",
+    "lighthouse": {
+      "runs": [
+        {
+          "performance": 75,
+          "accessibility": 100,
+          "bestPractices": 81,
+          "seo": 100
+        },
+        {
+          "performance": 90,
+          "accessibility": 100,
+          "bestPractices": 81,
+          "seo": 100
+        },
+        {
+          "performance": 91,
+          "accessibility": 100,
+          "bestPractices": 81,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 90,
+        "accessibility": 100,
+        "bestPractices": 81,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "errors": 0,
+      "contrastErrors": 0,
+      "alerts": 2,
+      "analyzedUrl": "https://pe1-stianrostad-beer-bikes-boobs-v2.netlify.app/post/index.html?id=251"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/beer-bikes-boobs/after-post.jpg",
+      "bytes": 109433,
+      "quality": 80
+    }
+  },
+  {
+    "slug": "beer-bikes-boobs",
+    "page": "contact",
+    "url": "https://pe1-stianrostad-beer-bikes-boobs-v2.netlify.app/contact/",
+    "measuredAt": "2026-12-08T19:36:15.679Z",
+    "lighthouse": {
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 81,
+          "seo": 100
+        },
+        {
+          "performance": 96,
+          "accessibility": 100,
+          "bestPractices": 81,
+          "seo": 100
+        },
+        {
+          "performance": 97,
+          "accessibility": 100,
+          "bestPractices": 81,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 81,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "errors": 0,
+      "contrastErrors": 0,
+      "alerts": 1,
+      "analyzedUrl": "https://pe1-stianrostad-beer-bikes-boobs-v2.netlify.app/contact/"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/beer-bikes-boobs/after-contact.jpg",
+      "bytes": 91864,
+      "quality": 80
+    }
+  }
+]

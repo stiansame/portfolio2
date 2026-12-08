@@ -25,4 +25,6 @@ Sources and assets used in the Portfolio 2 project, with their overall purpose.
 | WebAIM WAVE | [WAVE web accessibility evaluation tool](https://wave.webaim.org/) | Accessibility errors and contrast errors before and after the improvements. |
 | MDN Web Docs | [`<input type="range">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range) · [`clip-path`](https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path) | The before/after slider on the article pages. |
 | Vite | [Glob import](https://vite.dev/guide/features#glob-import) | Reading the after measurements only when the file exists. |
+| Lucide | [Icons](https://lucide.dev/icons/) · ISC licence | Line icons on the improvement cards in the "What I improved" tab. |
+| W3C WAI-ARIA Authoring Practices | [Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) | Roles, states and keyboard support for the tabs on the article pages. |
 | GitHub | [Comparing commits](https://docs.github.com/en/pull-requests/committing-changes-to-your-project/viewing-and-comparing-commits/comparing-commits) | The "See every change" link from the graded version to the improved one. |

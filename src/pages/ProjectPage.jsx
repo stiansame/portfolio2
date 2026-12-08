@@ -1,9 +1,11 @@
 import { Link, useParams } from "react-router";
 import BeforeAfterSlider from "../components/BeforeAfterSlider.jsx";
+import Improvements from "../components/Improvements.jsx";
 import ShareButton from "../components/ShareButton.jsx";
+import Tabs from "../components/Tabs.jsx";
 import { measurementsFor } from "../data/measurements.js";
 import { projects } from "../data/projects.js";
-import { buttonFilled, buttonOutline, pageTitle, sectionTitle } from "../styles.js";
+import { buttonFilled, buttonOutline, pageTitle, sectionTitle, subtitle } from "../styles.js";
 import usePageTitle from "../usePageTitle.js";
 import NotFound from "./NotFound.jsx";
 
@@ -28,11 +30,10 @@ function Versions({ repo, originalUrl, improvedUrl }) {
   const github = `https://github.com/stiansame/${repo}`;
   const versions = [
     ["Graded version", "As submitted for assessment.", originalUrl, `${github}/tree/innlevert`],
-    ["Improved version", "With the improvements below.", improvedUrl, github],
+    ["Improved version", "After the improvements.", improvedUrl, github],
   ];
   return (
-    <section className="mt-16">
-      <h2 className={sectionTitle}>Before and after</h2>
+    <div>
       <div className="grid gap-6 sm:grid-cols-2">
         {versions.map(([heading, note, live, code]) => (
           <div key={heading} className="rounded-lg border-2 border-accent p-5">
@@ -52,15 +53,15 @@ function Versions({ repo, originalUrl, improvedUrl }) {
       <ExternalLink href={`${github}/compare/innlevert...main`} className="mt-4 inline-block font-semibold text-accent hover:underline">
         See every change on GitHub
       </ExternalLink>
-    </section>
+    </div>
   );
 }
 
 // Lighthouse (mobile, median of 3 runs) and WAVE, before → after, one row per measured page.
 function Measurements({ rows }) {
   return (
-    <section className="mt-16">
-      <h2 className={sectionTitle}>Measured results</h2>
+    <section className="mt-12 first:mt-0">
+      <h3 className={`${subtitle} mb-6`}>Measured results</h3>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
           <caption className="mb-3 text-left text-foreground/70">
@@ -101,85 +102,93 @@ export default function ProjectPage() {
   usePageTitle(project ? `${project.title} – Stian Rostad` : "Page not found – Stian Rostad");
   if (!project) return <NotFound />;
 
-  const { title, course, summary, image, imageAlt, imageCaption, liveUrl, readmeUrl, tech, body, versions, improvements = [] } =
+  const { title, course, summary, image, imageAlt, imageCaption, beforeAfter: comparison, liveUrl, readmeUrl, tech, body, versions, improvements = [] } =
     project;
   const measurements = measurementsFor(project.slug);
 
+  // Only the parts the project has become tabs; with a single part it is shown under its own heading.
+  const tabs = [];
+  if (versions || measurements.length > 0) {
+    tabs.push({
+      id: "before-after",
+      label: "Before and after",
+      content: (
+        <>
+          {versions && <Versions {...versions} />}
+          {measurements.length > 0 && <Measurements rows={measurements} />}
+        </>
+      ),
+    });
+  }
+  if (improvements.length > 0) {
+    tabs.push({ id: "improved", label: "What I improved", content: <Improvements items={improvements} /> });
+  }
+
   return (
-    <article className="mx-auto max-w-3xl">
+    <article>
       <meta name="description" content={summary} />
-      <Link to="/#projects" className="text-sm font-semibold text-accent hover:underline">
-        ← All projects
-      </Link>
+      {/* One centred column for everything but the image at the top, which uses the full width. */}
+      <div className="mx-auto max-w-prose">
+        <Link to="/#projects" className="text-sm font-semibold text-accent hover:underline">
+          ← All projects
+        </Link>
 
-      <p className="mt-8 text-sm font-semibold text-accent">{course}</p>
-      <h1 className={`${pageTitle} mt-1`}>{title}</h1>
-      <p className="mt-4 text-lg leading-relaxed">{summary}</p>
-      <div className="mt-6">
-        <ShareButton title={title} />
+        <p className="mt-8 text-sm font-semibold text-accent">{course}</p>
+        <h1 className={`${pageTitle} mt-1`}>{title}</h1>
+        <p className="mt-4 text-lg leading-relaxed">{summary}</p>
+        <div className="mt-6">
+          <ShareButton title={title} />
+        </div>
       </div>
 
-      <figure className="mt-10">
-        <img src={image} alt={imageAlt} className="w-full rounded-lg shadow-card" />
-        <figcaption className="mt-3 text-sm text-foreground/70 italic">{imageCaption}</figcaption>
-      </figure>
-
-      <div className="mt-8 flex flex-wrap gap-3">
-        <ExternalLink href={liveUrl} className={buttonFilled}>
-          View live site
-        </ExternalLink>
-        <ExternalLink href={readmeUrl} className={buttonOutline}>
-          Read the README
-        </ExternalLink>
+      <div className="mt-10">
+        {comparison ? (
+          <BeforeAfterSlider before={comparison.before} after={comparison.after} alt={comparison.alt} caption={comparison.caption} />
+        ) : (
+          <figure>
+            <img src={image} alt={imageAlt} className="w-full rounded-lg shadow-card" />
+            <figcaption className="mt-3 text-sm text-foreground/70 italic">{imageCaption}</figcaption>
+          </figure>
+        )}
       </div>
 
-      <ul className="mt-8 flex flex-wrap gap-2" aria-label="Built with">
-        {tech.map((t) => (
-          <li key={t} className="rounded-lg border-2 border-accent px-3 py-1 text-sm font-semibold">
-            {t}
-          </li>
-        ))}
-      </ul>
+      <div className="mx-auto max-w-prose">
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ExternalLink href={liveUrl} className={buttonFilled}>
+            View live site
+          </ExternalLink>
+          <ExternalLink href={readmeUrl} className={buttonOutline}>
+            Read the README
+          </ExternalLink>
+        </div>
 
-      <div className="mt-8 space-y-5 leading-relaxed">
-        {body.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+        <ul className="mt-8 flex flex-wrap gap-2" aria-label="Built with">
+          {tech.map((t) => (
+            <li key={t} className="rounded-lg border-2 border-accent px-3 py-1 text-sm font-semibold">
+              {t}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8 space-y-5 leading-relaxed">
+          {body.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+
+        {tabs.length > 1 && (
+          <section className="mt-16">
+            <h2 className="sr-only">Before and after, and what I improved</h2>
+            <Tabs label="Project improvements" tabs={tabs} />
+          </section>
+        )}
+        {tabs.length === 1 && (
+          <section className="mt-16">
+            <h2 className={sectionTitle}>{tabs[0].label}</h2>
+            {tabs[0].content}
+          </section>
+        )}
       </div>
-
-      {versions && <Versions {...versions} />}
-      {measurements.length > 0 && <Measurements rows={measurements} />}
-
-      {improvements.length > 0 && (
-        <section className="mt-16">
-          <h2 className={sectionTitle}>What I improved</h2>
-          <ol className="space-y-12">
-            {improvements.map(({ title: heading, problem, solution, commitUrl, before, after }) => (
-              <li key={commitUrl}>
-                <h3 className="text-xl font-bold">{heading}</h3>
-                <dl className="mt-3 space-y-3 leading-relaxed">
-                  <div>
-                    <dt className="font-semibold">Feedback</dt>
-                    <dd>{problem}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-semibold">What I did</dt>
-                    <dd>{solution}</dd>
-                  </div>
-                </dl>
-                <ExternalLink href={commitUrl} className="mt-2 inline-block font-semibold text-accent hover:underline">
-                  See the commit on GitHub
-                </ExternalLink>
-                {before && after && (
-                  <div className="mt-6">
-                    <BeforeAfterSlider before={before} after={after} alt={heading} />
-                  </div>
-                )}
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
     </article>
   );
 }
