@@ -20,3 +20,9 @@ Sources and assets used in the Portfolio 2 project, with their overall purpose.
 | Simple Icons | [GitHub icon](https://simpleicons.org/?q=github) · CC0 | GitHub mark in the hero, the mobile menu and the floating links. |
 | Shields.io | [Badges](https://shields.io/) | Stack badges in the README. |
 | GitHub | [Managing your profile README](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme) | Updating the GitHub profile page. |
+| Noroff teachers and examiners | Feedback on Project Exam 1, JavaScript 2 and Semester Project 2, supplied through the course | Basis for the improvements to the featured projects. |
+| Google Lighthouse | [Overview](https://developer.chrome.com/docs/lighthouse/overview) | Performance and accessibility scores before and after the improvements (mobile, median of three runs). |
+| WebAIM WAVE | [WAVE web accessibility evaluation tool](https://wave.webaim.org/) | Accessibility errors and contrast errors before and after the improvements. |
+| MDN Web Docs | [`<input type="range">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range) · [`clip-path`](https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path) | The before/after slider on the article pages. |
+| Vite | [Glob import](https://vite.dev/guide/features#glob-import) | Reading the after measurements only when the file exists. |
+| GitHub | [Comparing commits](https://docs.github.com/en/pull-requests/committing-changes-to-your-project/viewing-and-comparing-commits/comparing-commits) | The "See every change" link from the graded version to the improved one. |

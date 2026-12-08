@@ -1,5 +1,6 @@
 import { statSync } from "node:fs";
 import { describe, expect, test } from "vitest";
+import { measurementsFor } from "./data/measurements.js";
 import { projects } from "./data/projects.js";
 
 // The limits from the Portfolio 2 brief.
@@ -25,14 +26,37 @@ describe.each(projects)("$title", (project) => {
     expectValidImage(project.image);
   });
 
-  test("improvements have text, a GitHub commit link and both or no screenshots", () => {
-    for (const { text, commitUrl, before, after } of project.improvements ?? []) {
-      expect(text).toBeTruthy();
+  test("versions name a repository and two different live sites", () => {
+    if (!project.versions) return;
+    const { repo, originalUrl, improvedUrl } = project.versions;
+    expect(repo).toMatch(/^[\w.-]+$/);
+    expect(originalUrl).toMatch(/^https:\/\/[\w.-]+\.netlify\.app\//);
+    expect(improvedUrl).toMatch(/^https:\/\/[\w.-]+\.netlify\.app\//);
+    expect(improvedUrl).not.toBe(originalUrl);
+  });
+
+  test("improvements have a title, feedback, a solution, a commit link in the project's own repository and both or no screenshots", () => {
+    for (const { title, problem, solution, commitUrl, before, after } of project.improvements ?? []) {
+      expect(title).toBeTruthy();
+      expect(problem).toBeTruthy();
+      expect(solution).toBeTruthy();
+      if (project.versions) expect(commitUrl).toContain(`/stiansame/${project.versions.repo}/commit/`);
       expect(commitUrl).toMatch(/^https:\/\/github\.com\/stiansame\/[^/]+\/commit\/[0-9a-f]{7,40}$/);
       expect(Boolean(before)).toBe(Boolean(after));
       if (before) [before, after].forEach(expectValidImage);
     }
   });
+});
+
+test("every measured page belongs to a project, and every project with versions has before measurements", () => {
+  for (const project of projects.filter((p) => p.versions)) {
+    const rows = measurementsFor(project.slug);
+    expect(rows.length, project.slug).toBeGreaterThan(0);
+    for (const { before } of rows) {
+      expect(before.performance).toBeGreaterThanOrEqual(0);
+      expect(before.accessibility).toBeGreaterThanOrEqual(0);
+    }
+  }
 });
 
 test("slugs are unique", () => {
