@@ -1,5 +1,7 @@
 import { Link, useParams } from "react-router";
+import BeforeAfterSlider from "../components/BeforeAfterSlider.jsx";
 import ShareButton from "../components/ShareButton.jsx";
+import { measurementsFor } from "../data/measurements.js";
 import { projects } from "../data/projects.js";
 import { buttonFilled, buttonOutline, pageTitle, sectionTitle } from "../styles.js";
 import usePageTitle from "../usePageTitle.js";
@@ -15,6 +17,83 @@ function ExternalLink({ href, className, children }) {
   );
 }
 
+/** "68 → 81", or just "68" while the after value is missing. A missing before value shows as a dash. */
+function beforeAfter(beforeValue, afterValue) {
+  const show = (value) => (value === null || value === undefined ? "–" : value);
+  return afterValue === null || afterValue === undefined ? show(beforeValue) : `${show(beforeValue)} → ${afterValue}`;
+}
+
+// Graded and improved version side by side, with the compare link for every change in between.
+function Versions({ repo, originalUrl, improvedUrl }) {
+  const github = `https://github.com/stiansame/${repo}`;
+  const versions = [
+    ["Graded version", "As submitted for assessment.", originalUrl, `${github}/tree/innlevert`],
+    ["Improved version", "With the improvements below.", improvedUrl, github],
+  ];
+  return (
+    <section className="mt-16">
+      <h2 className={sectionTitle}>Before and after</h2>
+      <div className="grid gap-6 sm:grid-cols-2">
+        {versions.map(([heading, note, live, code]) => (
+          <div key={heading} className="rounded-lg border-2 border-accent p-5">
+            <h3 className="text-lg font-bold">{heading}</h3>
+            <p className="mt-1 text-sm text-foreground/70">{note}</p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-semibold text-accent">
+              <ExternalLink href={live} className="hover:underline">
+                Live site
+              </ExternalLink>
+              <ExternalLink href={code} className="hover:underline">
+                Code
+              </ExternalLink>
+            </div>
+          </div>
+        ))}
+      </div>
+      <ExternalLink href={`${github}/compare/innlevert...main`} className="mt-4 inline-block font-semibold text-accent hover:underline">
+        See every change on GitHub
+      </ExternalLink>
+    </section>
+  );
+}
+
+// Lighthouse (mobile, median of 3 runs) and WAVE, before → after, one row per measured page.
+function Measurements({ rows }) {
+  return (
+    <section className="mt-16">
+      <h2 className={sectionTitle}>Measured results</h2>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-sm">
+          <caption className="mb-3 text-left text-foreground/70">
+            Lighthouse on mobile, median of three runs, and WAVE. Before is the graded site, after is the improved site.
+          </caption>
+          <thead>
+            <tr className="border-b-2 border-accent">
+              {["Page", "Performance", "Accessibility", "WAVE errors", "Contrast errors"].map((heading) => (
+                <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
+                  {heading}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ page, before, after }) => (
+              <tr key={page} className="border-b border-foreground/20">
+                <th scope="row" className="py-2 pr-4 font-semibold capitalize">
+                  {page}
+                </th>
+                <td className="py-2 pr-4">{beforeAfter(before.performance, after?.performance)}</td>
+                <td className="py-2 pr-4">{beforeAfter(before.accessibility, after?.accessibility)}</td>
+                <td className="py-2 pr-4">{beforeAfter(before.waveErrors, after?.waveErrors)}</td>
+                <td className="py-2 pr-4">{beforeAfter(before.waveContrastErrors, after?.waveContrastErrors)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 // The article page for one project, found by the slug in the URL (/projects/:slug).
 export default function ProjectPage() {
   const { slug } = useParams();
@@ -22,8 +101,9 @@ export default function ProjectPage() {
   usePageTitle(project ? `${project.title} – Stian Rostad` : "Page not found – Stian Rostad");
   if (!project) return <NotFound />;
 
-  const { title, course, summary, image, imageAlt, imageCaption, liveUrl, readmeUrl, tech, body, improvements = [] } =
+  const { title, course, summary, image, imageAlt, imageCaption, liveUrl, readmeUrl, tech, body, versions, improvements = [] } =
     project;
+  const measurements = measurementsFor(project.slug);
 
   return (
     <article className="mx-auto max-w-3xl">
@@ -67,27 +147,32 @@ export default function ProjectPage() {
         ))}
       </div>
 
+      {versions && <Versions {...versions} />}
+      {measurements.length > 0 && <Measurements rows={measurements} />}
+
       {improvements.length > 0 && (
         <section className="mt-16">
           <h2 className={sectionTitle}>What I improved</h2>
           <ol className="space-y-12">
-            {improvements.map(({ text, commitUrl, before, after }) => (
+            {improvements.map(({ title: heading, problem, solution, commitUrl, before, after }) => (
               <li key={commitUrl}>
-                <p className="leading-relaxed">{text}</p>
+                <h3 className="text-xl font-bold">{heading}</h3>
+                <dl className="mt-3 space-y-3 leading-relaxed">
+                  <div>
+                    <dt className="font-semibold">Feedback</dt>
+                    <dd>{problem}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold">What I did</dt>
+                    <dd>{solution}</dd>
+                  </div>
+                </dl>
                 <ExternalLink href={commitUrl} className="mt-2 inline-block font-semibold text-accent hover:underline">
                   See the commit on GitHub
                 </ExternalLink>
                 {before && after && (
-                  <div className="mt-6 grid gap-6 sm:grid-cols-2">
-                    {[
-                      ["Before", before],
-                      ["After", after],
-                    ].map(([label, src]) => (
-                      <figure key={label}>
-                        <img src={src} alt={`${label}: ${text}`} className="w-full rounded-lg shadow-card" />
-                        <figcaption className="mt-2 text-sm font-semibold">{label}</figcaption>
-                      </figure>
-                    ))}
+                  <div className="mt-6">
+                    <BeforeAfterSlider before={before} after={after} alt={heading} />
                   </div>
                 )}
               </li>

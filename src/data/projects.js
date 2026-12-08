@@ -1,6 +1,10 @@
 // All project content. Teaser cards and article pages both read from here; src/projects.test.js checks the limits.
-// Optional per project: improvements: [{ text, commitUrl, before, after }], shown as "What I improved".
-// before/after are screenshot paths (both or neither). src/projects.test.js checks links and image sizes.
+// Optional per project:
+// - versions: { repo, originalUrl, improvedUrl }. The graded code is the tag `innlevert`; the article page builds the GitHub links from repo.
+// - improvements: [{ title, problem, solution, commitUrl, before, after }], shown as "What I improved".
+//   problem is the feedback (or finding), solution what I did. before/after are screenshot paths (both or neither), shown in a slider.
+// Measurements come from documentation/measurements/ through src/data/measurements.js.
+// src/projects.test.js checks links and image sizes.
 // Images: 16:9 screenshots (top of the page), JPEG under 200 KB. Beer, Bikes & Boobs still uses the old screenshot from Portfolio 1.
 /** Two-digit project number for list position i: 0 → "01". Used by the carousel and the 404 page. */
 export const projectNumber = (i) => String(i + 1).padStart(2, "0");
@@ -17,6 +21,11 @@ export const projects = [
     imageCaption: "The post feed, with search, a filter and a button for new posts.",
     liveUrl: "https://noroffsocialfrontendshitposting.netlify.app/feed/",
     readmeUrl: "https://github.com/stiansame/fed2_ca2#readme",
+    versions: {
+      repo: "fed2_ca2",
+      originalUrl: "https://noroffsocialfrontendshitposting.netlify.app/",
+      improvedUrl: "https://fed2-ca2-frontend-shitposting-v2.netlify.app/",
+    },
     tech: ["JavaScript", "Tailwind CSS", "Noroff Social API"],
     body: [
       "The brief was to build a new front end for an existing social media platform, using only the provided API. Users with a Noroff e-mail can register, log in and view a feed they can search and filter.",
@@ -34,6 +43,11 @@ export const projects = [
     imageCaption: "Live listings with search, sorting, highest bid and time left.",
     liveUrl: "https://fed2-sp2-auctionsite.netlify.app/",
     readmeUrl: "https://github.com/stiansame/fed2_SP2_auctionsite#readme",
+    versions: {
+      repo: "fed2_SP2_auctionsite",
+      originalUrl: "https://fed2-sp2-auctionsite.netlify.app/",
+      improvedUrl: "https://sp2-noroff-tradehub-v2.netlify.app/",
+    },
     tech: ["JavaScript", "Vite", "Tailwind CSS", "Vitest", "Playwright"],
     body: [
       "Semester Project 2 was an auction website where users can add items to be bid on, and bid on items other users have put up for auction. Registered users get credits to bid with.",
@@ -51,6 +65,11 @@ export const projects = [
     imageCaption: "The home page, with the latest posts from WordPress.",
     liveUrl: "https://beerbikesnboobs.netlify.app/",
     readmeUrl: "https://github.com/stiansame/project-exam-1-stiansame#readme",
+    versions: {
+      repo: "project-exam-1-stiansame",
+      originalUrl: "https://beerbikesnboobs.netlify.app/",
+      improvedUrl: "https://pe1-stianrostad-beer-bikes-boobs-v2.netlify.app/",
+    },
     tech: ["HTML", "CSS", "JavaScript", "WordPress REST API"],
     body: [
       "Project Exam 1 was to create a blog with at least a home page, an about page, a list of posts, a page for each post and a contact page. I chose the topics and the design myself.",
