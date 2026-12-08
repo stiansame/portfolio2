@@ -25,7 +25,12 @@ main.jsx                sets light/dark theme before the first render (system se
         │           └── clear
         │   └── ProjectPage
         │       ├── usePageTitle
-        │       ├── ExternalLink  live site, README and commit links
+        │       ├── ExternalLink  live site, README, version and commit links
+        │       ├── Versions      graded and improved version, compare link
+        │       ├── Measurements  Lighthouse and WAVE before → after
+        │       │   ├── measurementsFor ── summarise   (data/measurements.js)
+        │       │   └── beforeAfter
+        │       ├── BeforeAfterSlider  one per improvement with screenshots
         │       ├── ShareButton
         │       │   └── share
         │       └── NotFound  when the slug is unknown (also any unknown URL)
@@ -38,7 +43,11 @@ main.jsx                sets light/dark theme before the first render (system se
 
 `styles.js` holds the shared classes: `buttonFilled`, `buttonOutline`, `buttonIcon`, `section`, and the type scale `pageTitle`, `sectionTitle` and `subtitle`.
 
-`src/data/projects.js` holds all project content as one list (`projects`), with no functions. The teaser cards and the article pages read from it. `src/projects.test.js` checks it against the brief's limits, and `ContactForm.test.js` tests `invalidFields`.
+`src/data/projects.js` holds all project content as one list (`projects`), with no functions. The teaser cards and the article pages read from it. A project can have `versions` (repository, graded and improved live site) and `improvements` (title, feedback, solution, commit link, before/after screenshots).
+
+`src/data/measurements.js` reads the Lighthouse and WAVE results from `documentation/measurements/before.json` and, once it exists, `after.json`, so the numbers live in one place.
+
+`src/projects.test.js` checks the project data against the brief's limits and checks that every project with `versions` has before measurements. `ContactForm.test.js` tests `invalidFields`.
 
 ## Functions
 
@@ -63,8 +72,14 @@ main.jsx                sets light/dark theme before the first render (system se
 | `invalidFields` | `src/components/ContactForm.jsx` | Returns the fields that break their rule. With `onlyFilled`, empty fields are skipped, so leaving a field shows only real mistakes. | – | `ContactForm`, `handleSubmit`, `ContactForm.test.js` |
 | `handleSubmit` | `src/components/ContactForm.jsx` | Validates all fields, then posts the form to Netlify Forms and shows a success or failure message. | `invalidFields` | `ContactForm` |
 | `clear` | `src/components/ContactForm.jsx` | Empties the fields and removes errors and status. | – | `ContactForm` |
-| `ProjectPage` | `src/pages/ProjectPage.jsx` | Article page for the project whose slug is in the URL: back link, course, title, summary, share button, image with caption, live site and README links (new tab), tech list, main text and, when the project has `improvements`, a "What I improved" section with commit links and before/after screenshots. Sets its own page title and description. Unknown slug shows `NotFound`. | `projects`, `usePageTitle`, `ShareButton`, `ExternalLink`, `NotFound`, `buttonFilled`, `buttonOutline`, `sectionTitle` | `App` |
+| `ProjectPage` | `src/pages/ProjectPage.jsx` | Article page for the project whose slug is in the URL: back link, course, title, summary, share button, image with caption, live site and README links (new tab), tech list and main text. When the project has `versions` it adds "Before and after" and "Measured results"; when it has `improvements` it adds "What I improved", each with feedback, solution, commit link and a before/after slider. Sets its own page title and description. Unknown slug shows `NotFound`. | `projects`, `measurementsFor`, `usePageTitle`, `ShareButton`, `ExternalLink`, `Versions`, `Measurements`, `BeforeAfterSlider`, `NotFound`, `buttonFilled`, `buttonOutline`, `sectionTitle` | `App` |
 | `ExternalLink` | `src/pages/ProjectPage.jsx` | Link that opens in a new tab with `rel="noopener noreferrer"` and says "(opens in new tab)" to screen readers. | – | `ProjectPage` |
+| `Versions` | `src/pages/ProjectPage.jsx` | "Before and after": a card for the graded version (live site and the code at the `innlevert` tag) and one for the improved version (live site and the repository), plus a link to GitHub's compare view of every change from `innlevert` to `main`. | `ExternalLink`, `sectionTitle` | `ProjectPage` |
+| `Measurements` | `src/pages/ProjectPage.jsx` | "Measured results": a table with one row per measured page and performance, accessibility, WAVE errors and contrast errors as before → after. | `beforeAfter`, `sectionTitle` | `ProjectPage` |
+| `beforeAfter` | `src/pages/ProjectPage.jsx` | Formats one table cell: "68 → 81", or only the before value until the after value exists. A missing value shows as a dash. | – | `Measurements` |
+| `measurementsFor` | `src/data/measurements.js` | Returns the before/after rows for one project, one per measured page. `after` is null until that page is measured on the improved site. | `summarise` | `ProjectPage`, `projects.test.js` |
+| `summarise` | `src/data/measurements.js` | Picks the numbers the page shows from one raw measurement: Lighthouse median for performance and accessibility, and WAVE errors and contrast errors. | – | `measurementsFor` |
+| `BeforeAfterSlider` | `src/components/BeforeAfterSlider.jsx` | Two screenshots on top of each other, with the before image cut off at the slider position. A transparent range input over the images drives it, so it works with mouse, touch and arrow keys and screen readers announce the value. Shows a focus outline when the slider has keyboard focus. | – | `ProjectPage` |
 | `ShareButton` | `src/components/ShareButton.jsx` | Share / copy link button with a status message read out by screen readers. | `share` | `ProjectPage` |
 | `share` | `src/components/ShareButton.jsx` | Opens the phone's share menu when there is one; otherwise copies the page URL and shows "Link copied", or a hint to copy the address bar if the browser blocks the clipboard. | – | `ShareButton` |
 | `NotFound` | `src/pages/NotFound.jsx` | 404 page: a big 404 whose digits drop in (the 0 keeps tilting), a short message, a terminal box that types out `cd`, the error and `ls projects`, links to every project and a button home. Animations stop under reduced motion; screen readers get the full terminal text at once. | `useTyping`, `usePageTitle`, `projects`, `projectNumber`, `buttonOutline` | `App`, `ProjectPage` |
