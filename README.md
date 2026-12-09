@@ -96,13 +96,13 @@ Netlify builds from `main`. The root `netlify.toml` sets Node.js 24, runs lint, 
 
 **Documentation and delivery**
 
-- [ ] Update the personal GitHub profile page.
+- [x] Update the personal GitHub profile page.
 - [ ] Update the README of each featured project.
 - [ ] Make at least one improvement to each featured project.
 - [ ] Update the PDF reflection with project reflections and improvement commit links.
 - [ ] Record a 5-minute video presentation.
 
-### The Bells & Whistles
+### 🔔 The Bells & Whistles 🎵
 
 ✦ **Light and dark mode:** follows the system setting on the first visit and remembers the choice.  
 ✦ **Function documentation:** all project functions are described in the [Function reference](documentation/Function%20reference.md), including how they relate to one another.
