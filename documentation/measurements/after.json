@@ -133,5 +133,157 @@
       "bytes": 91864,
       "quality": 80
     }
+  },
+  {
+    "slug": "frontend-shitposting",
+    "page": "login",
+    "url": "https://fed2-ca2-frontend-shitposting-v2.netlify.app/login/index.html",
+    "measuredAt": "2026-12-09T14:17:05.351Z",
+    "note": "Logged out: Lighthouse in a clean headless incognito Chrome; screenshot in a fresh Playwright context.",
+    "lighthouse": {
+      "runs": [
+        {
+          "finalUrl": "https://fed2-ca2-frontend-shitposting-v2.netlify.app/login/index.html",
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "finalUrl": "https://fed2-ca2-frontend-shitposting-v2.netlify.app/login/index.html",
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "finalUrl": "https://fed2-ca2-frontend-shitposting-v2.netlify.app/login/index.html",
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 99,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "tool": "WAVE browser extension (WebAIM)",
+      "errors": 0,
+      "contrastErrors": 0,
+      "alerts": 0,
+      "analyzedUrl": "http://127.0.0.1:5500/login/index.html",
+      "note": "Measured on a local build of the same main code (not re-run on v2)."
+    },
+    "screenshot": {
+      "path": "public/images/improvements/frontend-shitposting/after-login.jpg",
+      "bytes": 42441,
+      "quality": 80
+    }
+  },
+  {
+    "slug": "frontend-shitposting",
+    "page": "feed",
+    "url": "https://fed2-ca2-frontend-shitposting-v2.netlify.app/feed/index.html",
+    "measuredAt": "2026-12-09T14:24:01.918Z",
+    "note": "Logged in as test user test4stian (copy of the dedicated Chrome profile 'Profile 4'); Lighthouse run with --port=9333 and --disable-storage-reset, not incognito.",
+    "lighthouse": {
+      "runs": [
+        {
+          "finalUrl": "https://fed2-ca2-frontend-shitposting-v2.netlify.app/feed/index.html",
+          "performance": 83,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "finalUrl": "https://fed2-ca2-frontend-shitposting-v2.netlify.app/feed/index.html",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "finalUrl": "https://fed2-ca2-frontend-shitposting-v2.netlify.app/feed/index.html",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "tool": "WAVE browser extension (WebAIM)",
+      "errors": 0,
+      "contrastErrors": 0,
+      "alerts": 0,
+      "analyzedUrl": "https://fed2-ca2-frontend-shitposting-v2.netlify.app/feed/"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/frontend-shitposting/after-feed.jpg",
+      "bytes": 109389,
+      "quality": 80
+    }
+  },
+  {
+    "slug": "frontend-shitposting",
+    "page": "profile",
+    "url": "https://fed2-ca2-frontend-shitposting-v2.netlify.app/profile/",
+    "measuredAt": "2026-12-09T14:24:46.828Z",
+    "note": "Logged in as test user test4stian (copy of the dedicated Chrome profile 'Profile 4'); Lighthouse run with --port=9333 and --disable-storage-reset, not incognito.",
+    "lighthouse": {
+      "runs": [
+        {
+          "finalUrl": "https://fed2-ca2-frontend-shitposting-v2.netlify.app/profile/",
+          "performance": 75,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "finalUrl": "https://fed2-ca2-frontend-shitposting-v2.netlify.app/profile/",
+          "performance": 96,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "finalUrl": "https://fed2-ca2-frontend-shitposting-v2.netlify.app/profile/",
+          "performance": 96,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 96,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "tool": "WAVE browser extension (WebAIM)",
+      "errors": 0,
+      "contrastErrors": 0,
+      "alerts": 0,
+      "analyzedUrl": "https://fed2-ca2-frontend-shitposting-v2.netlify.app/profile/",
+      "note": "Own profile (test4stian), as before. Another profile with 11 posts (stiansame) gave 0 errors, 0 contrast errors, 1 alert (suspicious alternative text on one post image)."
+    },
+    "screenshot": {
+      "path": "public/images/improvements/frontend-shitposting/after-profile.jpg",
+      "bytes": 42793,
+      "quality": 80
+    }
   }
 ]
