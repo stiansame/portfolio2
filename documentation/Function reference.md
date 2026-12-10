@@ -4,14 +4,13 @@ What every function in the project does and how they relate. Updated with every 
 
 ## How they fit together
 
-```text
-main.jsx                sets light/dark theme before the first render (system setting if storage is blocked)
+<pre><sub>main.jsx                sets light/dark theme before the first render (system setting if storage is blocked)
 └── App                 routes
     └── Layout          shared frame for every page
         ├── Header      sticky top bar; bottom menu on mobile
         │   ├── ThemeToggle
         │   └── GitHubLink
-        ├── <page>      Home on "/", ProjectPage on "/projects/:slug", NotFound on any unknown URL
+        ├── &lt;page&gt;      Home on "/", ProjectPage on "/projects/:slug", NotFound on any unknown URL
         │   └── Home
         │       ├── GitHubLink
         │       ├── ProjectFan    hero: project screenshots as a fan of cards
@@ -40,8 +39,7 @@ main.jsx                sets light/dark theme before the first render (system se
         │           └── usePageTitle
         ├── Footer
         └── FloatingLinks
-            └── GitHubLink
-```
+            └── GitHubLink</sub></pre>
 
 `styles.js` holds the shared classes: `buttonFilled`, `buttonOutline`, `buttonIcon`, `section`, and the type scale `pageTitle`, `sectionTitle` and `subtitle`.
 
