@@ -138,40 +138,55 @@
     "slug": "noroff-tradehub",
     "page": "home",
     "url": "https://fed2-sp2-auctionsite.netlify.app/#/",
-    "measuredAt": "2026-12-07T16:51:41.114Z",
+    "measuredAt": "2026-12-11T14:54:44.747Z",
+    "note": "Logged out. Both versions were measured the same day, against the same listing data: Lighthouse 13.7 in headless Chrome, 5 runs.",
     "lighthouse": {
       "runs": [
         {
-          "performance": 80,
-          "accessibility": 98,
-          "bestPractices": 100,
+          "performance": 90,
+          "accessibility": 100,
+          "bestPractices": 77,
           "seo": 100
         },
         {
-          "performance": 78,
-          "accessibility": 98,
-          "bestPractices": 100,
+          "performance": 90,
+          "accessibility": 100,
+          "bestPractices": 77,
           "seo": 100
         },
         {
-          "performance": 63,
-          "accessibility": 98,
-          "bestPractices": 100,
+          "performance": 91,
+          "accessibility": 100,
+          "bestPractices": 77,
+          "seo": 100
+        },
+        {
+          "performance": 90,
+          "accessibility": 100,
+          "bestPractices": 77,
+          "seo": 100
+        },
+        {
+          "performance": 90,
+          "accessibility": 100,
+          "bestPractices": 77,
           "seo": 100
         }
       ],
       "median": {
-        "performance": 78,
-        "accessibility": 98,
-        "bestPractices": 100,
+        "performance": 90,
+        "accessibility": 100,
+        "bestPractices": 77,
         "seo": 100
       }
     },
     "wave": {
+      "tool": "WAVE browser extension (WebAIM)",
       "errors": 0,
       "contrastErrors": 0,
-      "alerts": 0,
-      "analyzedUrl": "https://fed2-sp2-auctionsite.netlify.app/#/"
+      "alerts": 1,
+      "analyzedUrl": "https://fed2-sp2-auctionsite.netlify.app/#/",
+      "note": "The alert is a skipped heading level (h1 straight to h3 on the cards)."
     },
     "screenshot": {
       "path": "public/images/improvements/noroff-tradehub/before-home.jpg",
@@ -183,36 +198,50 @@
     "slug": "noroff-tradehub",
     "page": "listing",
     "url": "https://fed2-sp2-auctionsite.netlify.app/#/listing/dd9dbf7d-df48-4960-b09b-45f0ecc2aba5",
-    "measuredAt": "2026-12-07T16:52:29.279Z",
+    "measuredAt": "2026-12-11T14:51:06.943Z",
+    "note": "Logged out. Both versions were measured the same day, against the same listing data: Lighthouse 13.7 in headless Chrome, 5 runs.",
     "lighthouse": {
       "runs": [
         {
-          "performance": 75,
+          "performance": 90,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100
         },
         {
-          "performance": 75,
+          "performance": 90,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100
         },
         {
-          "performance": 75,
+          "performance": 90,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 90,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 90,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100
         }
       ],
       "median": {
-        "performance": 75,
+        "performance": 90,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       }
     },
     "wave": {
+      "tool": "WAVE browser extension (WebAIM)",
       "errors": 0,
       "contrastErrors": 0,
       "alerts": 0,
@@ -228,9 +257,16 @@
     "slug": "noroff-tradehub",
     "page": "login",
     "url": "https://fed2-sp2-auctionsite.netlify.app/#/login",
-    "measuredAt": "2026-12-07T16:53:16.926Z",
+    "measuredAt": "2026-12-11T14:55:55.791Z",
+    "note": "Logged out. Both versions were measured the same day, against the same listing data: Lighthouse 13.7 in headless Chrome, 5 runs.",
     "lighthouse": {
       "runs": [
+        {
+          "performance": 90,
+          "accessibility": 95,
+          "bestPractices": 100,
+          "seo": 100
+        },
         {
           "performance": 92,
           "accessibility": 95,
@@ -238,26 +274,33 @@
           "seo": 100
         },
         {
-          "performance": 90,
+          "performance": 91,
           "accessibility": 95,
           "bestPractices": 100,
           "seo": 100
         },
         {
-          "performance": 90,
+          "performance": 91,
+          "accessibility": 95,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 92,
           "accessibility": 95,
           "bestPractices": 100,
           "seo": 100
         }
       ],
       "median": {
-        "performance": 90,
+        "performance": 91,
         "accessibility": 95,
         "bestPractices": 100,
         "seo": 100
       }
     },
     "wave": {
+      "tool": "WAVE browser extension (WebAIM)",
       "errors": 0,
       "contrastErrors": 0,
       "alerts": 0,
