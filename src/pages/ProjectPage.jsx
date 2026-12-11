@@ -39,12 +39,12 @@ function Versions({ repo, originalUrl, improvedUrl }) {
           <div key={heading} className="rounded-lg border-2 border-accent p-5">
             <h3 className="text-lg font-bold">{heading}</h3>
             <p className="mt-1 text-sm text-foreground/70">{note}</p>
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-semibold text-accent">
-              <ExternalLink href={live} className="hover:underline">
-                Live site
+            <div className="mt-4 flex flex-wrap gap-3">
+              <ExternalLink href={live} className={`${buttonFilled} text-sm`}>
+                View live site
               </ExternalLink>
-              <ExternalLink href={code} className="hover:underline">
-                Code
+              <ExternalLink href={code} className={`${buttonOutline} text-sm`}>
+                View code
               </ExternalLink>
             </div>
           </div>
@@ -54,6 +54,36 @@ function Versions({ repo, originalUrl, improvedUrl }) {
         See every change on GitHub
       </ExternalLink>
     </div>
+  );
+}
+
+// The article text, then the tech tags. Projects without a graded and improved version link to the live site and README here.
+function Description({ body, tech, liveUrl, readmeUrl }) {
+  return (
+    <>
+      <div className="space-y-5 leading-relaxed">
+        {body.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+      {liveUrl && readmeUrl && (
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ExternalLink href={liveUrl} className={buttonFilled}>
+            View live site
+          </ExternalLink>
+          <ExternalLink href={readmeUrl} className={buttonOutline}>
+            Read the README
+          </ExternalLink>
+        </div>
+      )}
+      <ul className="mt-8 flex flex-wrap gap-2" aria-label="Built with">
+        {tech.map((t) => (
+          <li key={t} className="rounded-lg border-2 border-accent px-3 py-1 text-sm font-semibold">
+            {t}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -106,8 +136,15 @@ export default function ProjectPage() {
     project;
   const measurements = measurementsFor(project.slug);
 
-  // Only the parts the project has become tabs; with a single part it is shown under its own heading.
-  const tabs = [];
+  // Description is always the first tab; the other parts only when the project has them. A single part is shown under its own heading.
+  const tabs = [
+    {
+      id: "description",
+      label: "Description",
+      // The live site and README links only for projects without versions; the others link from Before and after.
+      content: <Description body={body} tech={tech} {...(versions ? {} : { liveUrl, readmeUrl })} />,
+    },
+  ];
   if (versions || measurements.length > 0) {
     tabs.push({
       id: "before-after",
@@ -153,37 +190,14 @@ export default function ProjectPage() {
       </div>
 
       <div className="mx-auto max-w-prose">
-        <div className="mt-8 flex flex-wrap gap-3">
-          <ExternalLink href={liveUrl} className={buttonFilled}>
-            View live site
-          </ExternalLink>
-          <ExternalLink href={readmeUrl} className={buttonOutline}>
-            Read the README
-          </ExternalLink>
-        </div>
-
-        <ul className="mt-8 flex flex-wrap gap-2" aria-label="Built with">
-          {tech.map((t) => (
-            <li key={t} className="rounded-lg border-2 border-accent px-3 py-1 text-sm font-semibold">
-              {t}
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-8 space-y-5 leading-relaxed">
-          {body.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-
         {tabs.length > 1 && (
-          <section className="mt-16">
-            <h2 className="sr-only">Before and after, and what I improved</h2>
-            <Tabs label="Project improvements" tabs={tabs} />
+          <section className="mt-12">
+            <h2 className="sr-only">About the project</h2>
+            <Tabs label="About the project" tabs={tabs} />
           </section>
         )}
         {tabs.length === 1 && (
-          <section className="mt-16">
+          <section className="mt-12">
             <h2 className={sectionTitle}>{tabs[0].label}</h2>
             {tabs[0].content}
           </section>
