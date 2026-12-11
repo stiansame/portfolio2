@@ -398,11 +398,6 @@
       "alerts": 0,
       "analyzedUrl": "http://localhost:4173/#/listing/dd9dbf7d-df48-4960-b09b-45f0ecc2aba5",
       "note": "Measured on a local build of the same code, after the bid amount was marked up as a description list. Before that fix, v2 gave 0 errors, 0 contrast errors and 1 alert (possible heading)."
-    },
-    "screenshot": {
-      "path": "public/images/improvements/noroff-tradehub/after-listing.jpg",
-      "bytes": 63495,
-      "quality": 80
     }
   },
   {
@@ -457,11 +452,6 @@
       "contrastErrors": 0,
       "alerts": 0,
       "analyzedUrl": "https://sp2-noroff-tradehub-v2.netlify.app/#/login"
-    },
-    "screenshot": {
-      "path": "public/images/improvements/noroff-tradehub/after-login.jpg",
-      "bytes": 61401,
-      "quality": 80
     }
   }
 ]

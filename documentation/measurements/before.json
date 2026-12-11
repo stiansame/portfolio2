@@ -246,11 +246,6 @@
       "contrastErrors": 0,
       "alerts": 0,
       "analyzedUrl": "https://fed2-sp2-auctionsite.netlify.app/#/listing/dd9dbf7d-df48-4960-b09b-45f0ecc2aba5"
-    },
-    "screenshot": {
-      "path": "public/images/improvements/noroff-tradehub/before-listing.jpg",
-      "bytes": 50778,
-      "quality": 80
     }
   },
   {
@@ -305,11 +300,6 @@
       "contrastErrors": 0,
       "alerts": 0,
       "analyzedUrl": "https://fed2-sp2-auctionsite.netlify.app/#/login"
-    },
-    "screenshot": {
-      "path": "public/images/improvements/noroff-tradehub/before-login.jpg",
-      "bytes": 61401,
-      "quality": 80
     }
   },
   {
