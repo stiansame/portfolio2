@@ -87,15 +87,18 @@ function Description({ body, tech, liveUrl, readmeUrl }) {
   );
 }
 
-// Lighthouse (mobile, median of 3 runs) and WAVE, before → after, one row per measured page.
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+
+// Lighthouse (mobile, median of the runs in the data, 3 if missing) and WAVE, before → after, one row per measured page.
 function Measurements({ rows }) {
+  const runs = rows[0]?.before?.runs ?? 3;
   return (
     <section className="mt-12 first:mt-0">
       <h3 className={`${subtitle} mb-6`}>Measured results</h3>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
           <caption className="mb-3 text-left text-foreground/70">
-            Lighthouse on mobile, median of three runs, and WAVE. Before is the graded site, after is the improved site.
+            Lighthouse on mobile, median of {NUMBER_WORDS[runs] ?? runs} runs, and WAVE. Before is the graded site, after is the improved site.
           </caption>
           <thead>
             <tr className="border-b-2 border-accent">

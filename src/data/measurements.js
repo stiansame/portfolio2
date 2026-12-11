@@ -10,7 +10,7 @@ function summarise(entry) {
   if (!entry) return null;
   const { performance, accessibility } = entry.lighthouse.median;
   const { errors = null, contrastErrors = null } = entry.wave ?? {};
-  return { performance, accessibility, waveErrors: errors, waveContrastErrors: contrastErrors };
+  return { performance, accessibility, waveErrors: errors, waveContrastErrors: contrastErrors, runs: entry.lighthouse.runs?.length ?? 3 };
 }
 
 /**
