@@ -29,7 +29,7 @@ export default function About() {
             width="800"
             height="800"
             loading="lazy"
-            className="aspect-square w-full rounded-lg object-cover grayscale transition-[filter] duration-500 group-hover:grayscale-0"
+            className="aspect-square w-full rounded-lg object-cover"
           />
           <span className="absolute -right-1.5 -bottom-1.5 flex size-4" title="Available">
             <span className="absolute inset-0 animate-ping rounded-full bg-green-500 opacity-60 motion-reduce:hidden" />

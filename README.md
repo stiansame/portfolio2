@@ -97,8 +97,8 @@ Netlify builds from `main`. The root `netlify.toml` sets Node.js 24, runs lint, 
 **Documentation and delivery**
 
 - [x] Update the personal GitHub profile page.
-- [ ] Update the README of each featured project.
-- [ ] Make at least one improvement to each featured project.
+- [x] Update the README of each featured project.
+- [x] Make at least one improvement to each featured project.
 - [ ] Update the PDF reflection with project reflections and improvement commit links.
 - [ ] Record a 5-minute video presentation.
 
