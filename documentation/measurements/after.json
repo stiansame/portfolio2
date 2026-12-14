@@ -453,5 +453,143 @@
       "alerts": 0,
       "analyzedUrl": "https://sp2-noroff-tradehub-v2.netlify.app/#/login"
     }
+  },
+  {
+    "slug": "holidaze",
+    "page": "home",
+    "url": "https://holidaze-v2-stiansame.netlify.app/",
+    "measuredAt": "2026-12-14T15:07:24.382Z",
+    "lighthouse": {
+      "runs": [
+        {
+          "performance": 85,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 84,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 86,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 85,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "tool": "WAVE browser extension (WebAIM)",
+      "errors": 0,
+      "contrastErrors": 0,
+      "alerts": 58,
+      "analyzedUrl": "https://holidaze-v2-stiansame.netlify.app/"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/holidaze/after-home.jpg",
+      "bytes": 139321,
+      "quality": 80
+    }
+  },
+  {
+    "slug": "holidaze",
+    "page": "venues",
+    "url": "https://holidaze-v2-stiansame.netlify.app/venues",
+    "measuredAt": "2026-12-14T15:08:09.705Z",
+    "lighthouse": {
+      "runs": [
+        {
+          "performance": 82,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 83,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 83,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 83,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "tool": "WAVE browser extension (WebAIM)",
+      "errors": 0,
+      "contrastErrors": 0,
+      "alerts": 69,
+      "analyzedUrl": "https://holidaze-v2-stiansame.netlify.app/venues"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/holidaze/after-venues.jpg",
+      "bytes": 171690,
+      "quality": 80
+    }
+  },
+  {
+    "slug": "holidaze",
+    "page": "venue",
+    "url": "https://holidaze-v2-stiansame.netlify.app/venues/35803f82-2f46-410d-91a8-2a622267df40",
+    "measuredAt": "2026-12-14T15:08:53.967Z",
+    "lighthouse": {
+      "runs": [
+        {
+          "performance": 90,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 90,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 91,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      ],
+      "median": {
+        "performance": 90,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      }
+    },
+    "wave": {
+      "tool": "WAVE browser extension (WebAIM)",
+      "errors": 0,
+      "contrastErrors": 0,
+      "alerts": 7,
+      "analyzedUrl": "https://holidaze-v2-stiansame.netlify.app/venues/729c0351-78bc-4546-8875-50f44563db76"
+    },
+    "screenshot": {
+      "path": "public/images/improvements/holidaze/after-venue.jpg",
+      "bytes": 120692,
+      "quality": 80
+    }
   }
 ]
