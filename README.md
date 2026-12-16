@@ -118,6 +118,7 @@ The style guide file includes colours, typography, components and desktop/mobile
 
 - [Sources](documentation/Sources.md)
 - [Function reference](documentation/Function%20reference.md)
+- [Notes on AI](documentation/Notes%20on%20AI.md)
 
 ## 📅 Project planning
 

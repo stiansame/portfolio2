@@ -12,8 +12,9 @@
   </head>
   <body class="bg-background font-sans text-foreground">
     <div id="root"></div>
-    <!-- Lets Netlify Forms detect the React contact form when the site is deployed. Labelled so accessibility checkers pass. -->
-    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+    <!-- Lets Netlify Forms detect the React contact form when the site is deployed. Labelled so accessibility checkers pass.
+         data-netlify instead of netlify, which the W3C validator rejects as an unknown attribute. -->
+    <form name="contact" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
       <label>Name <input name="name"></label>
       <label>Email <input name="email"></label>
       <label>Subject <input name="subject"></label>

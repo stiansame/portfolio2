@@ -9,7 +9,14 @@ import { buttonFilled, buttonOutline, pageTitle, sectionTitle, subtitle } from "
 import usePageTitle from "../usePageTitle.js";
 import NotFound from "./NotFound.jsx";
 
-// Link that opens in a new tab, and says so to screen readers.
+/**
+ * Link that opens in a new tab with `rel="noopener noreferrer"`, and says so to screen readers.
+ * @param {object} props
+ * @param {string} props.href Where the link goes.
+ * @param {string} [props.className] Classes for the link.
+ * @param {React.ReactNode} props.children Visible link text.
+ * @returns {JSX.Element} The link.
+ */
 function ExternalLink({ href, className, children }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
@@ -19,13 +26,25 @@ function ExternalLink({ href, className, children }) {
   );
 }
 
-/** "68 → 81", or just "68" while the after value is missing. A missing before value shows as a dash. */
+/**
+ * Formats one table cell: "68 → 81", or just "68" while the after value is missing. A missing before value shows as a dash.
+ * @param {number | null | undefined} beforeValue Value on the graded site.
+ * @param {number | null | undefined} afterValue Value on the improved site.
+ * @returns {string | number} The cell text.
+ */
 function beforeAfter(beforeValue, afterValue) {
   const show = (value) => (value === null || value === undefined ? "–" : value);
   return afterValue === null || afterValue === undefined ? show(beforeValue) : `${show(beforeValue)} → ${afterValue}`;
 }
 
-// Graded and improved version side by side, with the compare link for every change in between.
+/**
+ * Graded and improved version side by side, with the compare link for every change in between.
+ * @param {object} props
+ * @param {string} props.repo Repository name under github.com/stiansame.
+ * @param {string} props.originalUrl Live site of the graded version.
+ * @param {string} props.improvedUrl Live site of the improved version.
+ * @returns {JSX.Element} Two version cards and the compare link.
+ */
 function Versions({ repo, originalUrl, improvedUrl }) {
   const github = `https://github.com/stiansame/${repo}`;
   const versions = [
@@ -57,7 +76,16 @@ function Versions({ repo, originalUrl, improvedUrl }) {
   );
 }
 
-// The article text, then the tech tags. Projects without a graded and improved version link to the live site and README here.
+/**
+ * The "Description" tab: the article text, then the tech tags. Projects without a graded and improved version
+ * also get live site and README buttons here.
+ * @param {object} props
+ * @param {string[]} props.body The paragraphs.
+ * @param {string[]} props.tech Technologies used.
+ * @param {string} [props.liveUrl] Live site; the buttons show only with both URLs.
+ * @param {string} [props.readmeUrl] README on GitHub.
+ * @returns {JSX.Element} The description content.
+ */
 function Description({ body, tech, liveUrl, readmeUrl }) {
   return (
     <>
@@ -89,7 +117,13 @@ function Description({ body, tech, liveUrl, readmeUrl }) {
 
 const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
-// Lighthouse (mobile, median of the runs in the data, 3 if missing) and WAVE, before → after, one row per measured page.
+/**
+ * "Measured results": Lighthouse (mobile, median of the runs in the data, 3 if missing) and WAVE,
+ * before → after, one row per measured page.
+ * @param {object} props
+ * @param {Array<{ page: string, before: object, after: object | null }>} props.rows Rows from `measurementsFor`.
+ * @returns {JSX.Element} The section with the table.
+ */
 function Measurements({ rows }) {
   const runs = rows[0]?.before?.runs ?? 3;
   return (
@@ -128,7 +162,10 @@ function Measurements({ rows }) {
   );
 }
 
-// The article page for one project, found by the slug in the URL (/projects/:slug).
+/**
+ * The article page for one project, found by the slug in the URL (/projects/:slug). Shows `NotFound` for an unknown slug.
+ * @returns {JSX.Element} The article, or the 404 page.
+ */
 export default function ProjectPage() {
   const { slug } = useParams();
   const project = projects.find((p) => p.slug === slug);

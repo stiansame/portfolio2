@@ -1,7 +1,13 @@
 import { Link } from "react-router";
 
-// Teaser card from the portfolio section on stianrostad.no. The whole card is one link to the article page.
-// The image is black and white, and gets colour on hover or when the card is the active one in the carousel.
+/**
+ * Teaser card from the portfolio section on stianrostad.no. The whole card is one link to the article page.
+ * The image is black and white, and gets colour on hover or when the card is the active one in the carousel.
+ * @param {object} props
+ * @param {{ slug: string, title: string, teaser: string, image: string, imageAlt: string }} props.project The project to show.
+ * @param {boolean} props.active Whether this is the active card in the carousel.
+ * @returns {JSX.Element} The card as a link to `/projects/:slug`.
+ */
 export default function ProjectCard({ project, active }) {
   const { slug, title, teaser, image, imageAlt } = project;
   return (

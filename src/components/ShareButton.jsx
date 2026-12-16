@@ -1,10 +1,20 @@
 import { useState } from "react";
 import { buttonOutline } from "../styles.js";
 
-// Opens the phone's share menu where there is one, otherwise copies the page link.
+/**
+ * Share / copy link button with a status message that screen readers read out.
+ * @param {object} props
+ * @param {string} props.title Title passed to the share menu.
+ * @returns {JSX.Element} The button and the status message.
+ */
 export default function ShareButton({ title }) {
   const [message, setMessage] = useState("");
 
+  /**
+   * Opens the phone's share menu where there is one. Otherwise copies the page URL and shows "Link copied",
+   * or a hint to copy the address bar if the browser blocks the clipboard. The message clears after 4 seconds.
+   * @returns {Promise<void>}
+   */
   async function share() {
     const url = location.href;
     if (navigator.share) {

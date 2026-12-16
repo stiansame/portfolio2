@@ -6,6 +6,11 @@ import ProjectCarousel from "../components/ProjectCarousel.jsx";
 import ProjectFan from "../components/ProjectFan.jsx";
 import { buttonFilled, buttonIcon, buttonOutline, pageTitle, section, sectionTitle, subtitle } from "../styles.js";
 
+/**
+ * The home page: intro with the project fan, About me, the project carousel and Contact me.
+ * Scrolls to `#projects`, `#about` or `#contact` when arriving from another page.
+ * @returns {JSX.Element} The home page content.
+ */
 export default function Home() {
   // Coming from another page to /#contact: the browser looks for the section before React has drawn it.
   useEffect(() => {

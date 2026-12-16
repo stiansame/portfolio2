@@ -14,8 +14,11 @@ const contact = (
   </a>
 );
 
-// Desktop: links in the sticky top bar. Mobile: the top bar keeps only the name and the toggle,
-// and the links sit in a fixed bar at the bottom of the screen.
+/**
+ * Sticky top bar with the name and the theme toggle. On desktop it also holds the links and "get in touch";
+ * on mobile those move, with GitHub, to a fixed bar at the bottom of the screen.
+ * @returns {JSX.Element} The header and the mobile bottom menu.
+ */
 export default function Header() {
   return (
     <>

@@ -38,7 +38,13 @@ const empty = { name: "", email: "", subject: "", message: "" };
 const inputClass =
   "w-full rounded-lg border border-foreground/15 bg-foreground/[0.03] px-4 py-2.5 caret-accent transition-colors focus:border-accent focus:bg-accent/8";
 
-/** Fields that fail validation; with onlyFilled, empty fields are skipped. */
+/**
+ * Fields that fail validation. Values are trimmed before they are checked.
+ * @param {{ name: string, email: string, subject: string, message: string }} values The current field values.
+ * @param {boolean} [onlyFilled=false] Skip empty fields, so leaving a field shows only real mistakes.
+ * @returns {Array<{ name: string, label: string, placeholder: string, error: string, valid: (value: string) => boolean }>}
+ *   The invalid fields, in form order. Empty when everything is valid.
+ */
 // eslint-disable-next-line react-refresh/only-export-components -- exported only so ContactForm.test.js can test it
 export function invalidFields(values, onlyFilled = false) {
   return fields.filter(({ name, valid }) => {
@@ -47,12 +53,22 @@ export function invalidFields(values, onlyFilled = false) {
   });
 }
 
+/**
+ * The "Contact me" section: intro, e-mail link and the contact form. Shows an error under each invalid field
+ * and a status message after sending. Posts to Netlify Forms.
+ * @returns {JSX.Element} The section with id `contact`.
+ */
 export default function ContactForm() {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState([]);
   const [status, setStatus] = useState(null);
   const [sending, setSending] = useState(false);
 
+  /**
+   * Validates every field, then posts the form to Netlify Forms and shows a success or failure message.
+   * @param {SubmitEvent} event The form's submit event.
+   * @returns {Promise<void>}
+   */
   async function handleSubmit(event) {
     event.preventDefault();
     setStatus(null);
@@ -78,6 +94,10 @@ export default function ContactForm() {
     }
   }
 
+  /**
+   * Empties the fields and removes the errors and the status message.
+   * @returns {void}
+   */
   function clear() {
     setValues(empty);
     setErrors([]);

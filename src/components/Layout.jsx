@@ -4,6 +4,11 @@ import FloatingLinks from "./FloatingLinks.jsx";
 import Footer from "./Footer.jsx";
 import Header from "./Header.jsx";
 
+/**
+ * Shared frame for every page: header, the current page, footer and the floating links.
+ * Scrolls to the top when the page changes, unless the URL has a #section.
+ * @returns {JSX.Element} The page frame with the current route in `<Outlet />`.
+ */
 export default function Layout() {
   const { pathname, hash } = useLocation();
   // A new page starts at the top; without this, a project page opens at the scroll position of the home page.

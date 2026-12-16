@@ -5,7 +5,12 @@ import before from "../../documentation/measurements/before.json";
 const afterFiles = import.meta.glob("../../documentation/measurements/after.json", { eager: true, import: "default" });
 const after = Object.values(afterFiles)[0] ?? [];
 
-/** The numbers shown on the article page for one measured page, or null when that page was not measured. */
+/**
+ * The numbers shown on the article page for one measured page.
+ * @param {object | undefined} entry One raw measurement from before.json or after.json.
+ * @returns {{ performance: number, accessibility: number, waveErrors: number | null, waveContrastErrors: number | null, runs: number } | null}
+ *   Lighthouse medians, WAVE errors and the number of Lighthouse runs (3 when the data has none), or null when the page was not measured.
+ */
 function summarise(entry) {
   if (!entry) return null;
   const { performance, accessibility } = entry.lighthouse.median;
@@ -16,6 +21,8 @@ function summarise(entry) {
 /**
  * Before/after rows for one project, one per measured page, in the order they were measured.
  * after is null until that page has been measured on the improved site.
+ * @param {string} slug The project's slug.
+ * @returns {Array<{ page: string, before: object, after: object | null }>} One row per measured page; empty when the project has no measurements.
  */
 export function measurementsFor(slug) {
   return before
