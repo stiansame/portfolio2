@@ -77,7 +77,7 @@ export default function ProjectCarousel() {
               <button
                 type="button"
                 onClick={() => show(i)}
-                aria-label={`Show project ${i + 1}: ${project.title}`}
+                aria-label={`Show project ${projectNumber(i)}: ${project.title}`}
                 aria-current={i === active || undefined}
                 className={`w-full pt-2 text-left text-sm font-semibold ${i === active ? "text-accent" : "text-foreground/70"}`}
               >

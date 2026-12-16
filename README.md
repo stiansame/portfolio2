@@ -107,6 +107,19 @@ Netlify builds from `main`. The root `netlify.toml` sets Node.js 24, runs lint, 
 ✦ **Light and dark mode:** follows the system setting on the first visit and remembers the choice.  
 ✦ **Function documentation:** all project functions are described in the [Function reference](documentation/Function%20reference.md), including how they relate to one another.
 
+## 📊 Quality check
+
+Measured on the live site on 16 December 2026: the home page and all four project pages, in light and dark theme, on mobile and desktop.
+
+| Check | Result (average of the five pages) |
+| --- | --- |
+| Lighthouse performance | 98.3 on mobile, 100 on desktop |
+| Lighthouse accessibility, best practices and SEO | 100 |
+| W3C validator | 0 errors |
+| WAVE | 0 errors, 0 contrast errors |
+
+The results for each page, and how they were measured, are in [Quality check](documentation/Quality%20check.md).
+
 ## 🎨 Design and resources
 
 - [Style guide](https://www.figma.com/design/HwUlA0m9bsiMpKWEpDn0mF)
@@ -118,6 +131,7 @@ The style guide file includes colours, typography, components and desktop/mobile
 
 - [Sources](documentation/Sources.md)
 - [Function reference](documentation/Function%20reference.md)
+- [Quality check](documentation/Quality%20check.md)
 - [Notes on AI](documentation/Notes%20on%20AI.md)
 
 ## 📅 Project planning
