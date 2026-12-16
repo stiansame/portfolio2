@@ -1,5 +1,12 @@
-// Link with the GitHub mark from Simple Icons (CC0), to the GitHub profile unless href is given.
-// Optional visible text (children) follows the mark; label is the accessible name.
+/**
+ * Link with the GitHub mark from Simple Icons (CC0), opening in a new tab.
+ * @param {object} props
+ * @param {string} [props.className] Classes for the link; each place sets its own styling.
+ * @param {string} [props.href] Where the link goes. Defaults to the GitHub profile.
+ * @param {string} [props.label] Accessible name. Defaults to "GitHub (opens in new tab)".
+ * @param {React.ReactNode} [props.children] Optional visible text after the mark.
+ * @returns {JSX.Element} The link.
+ */
 export default function GitHubLink({
   className,
   href = "https://github.com/stiansame",

@@ -15,6 +15,10 @@ const skills = [
   "Git",
 ];
 
+/**
+ * The "About me" section: framed photo with an "available" dot, the intro text, and the tools and technologies.
+ * @returns {JSX.Element} The section with id `about`.
+ */
 export default function About() {
   return (
     <section id="about" className={section}>

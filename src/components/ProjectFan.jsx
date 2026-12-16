@@ -8,8 +8,11 @@ const spread = [
   "rotate-8 group-hover:translate-x-36 group-hover:-translate-y-2 group-hover:rotate-14",
 ];
 
-// Hero visual: the project screenshots stacked like cards. They float slowly, fan out and get colour on hover,
-// and the whole stack links to the projects section. Hidden on mobile (no hover there); lazy, so phones skip the download.
+/**
+ * Hero visual: the project screenshots stacked like cards. They float slowly, fan out and get colour on hover,
+ * and the whole stack links to the projects section. Hidden on mobile (no hover there); lazy, so phones skip the download.
+ * @returns {JSX.Element} A link to `#projects` holding the stacked screenshots.
+ */
 export default function ProjectFan() {
   return (
     <a href="#projects" aria-label="See my work" className="group relative hidden h-80 place-items-center md:grid">

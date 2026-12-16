@@ -8,7 +8,11 @@
 // Measurements come from documentation/measurements/ through src/data/measurements.js.
 // src/projects.test.js checks links and image sizes.
 // Images: 16:9 screenshots (top of the page), JPEG under 200 KB. Beer, Bikes & Boobs still uses the old screenshot from Portfolio 1.
-/** Two-digit project number for list position i: 0 → "01". Used by the carousel and the 404 page. */
+/**
+ * Two-digit project number for a list position: 0 → "01". Used by the carousel, the 404 page and the improvement timeline.
+ * @param {number} i Zero-based position in the list.
+ * @returns {string} The number, padded to two digits.
+ */
 export const projectNumber = (i) => String(i + 1).padStart(2, "0");
 
 export const projects = [

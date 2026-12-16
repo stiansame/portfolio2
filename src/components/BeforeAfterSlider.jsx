@@ -3,6 +3,12 @@ import { useState } from "react";
 /**
  * Two screenshots on top of each other. A range input sets how much of the "before" image shows,
  * so the slider works with mouse, touch and the arrow keys, and screen readers announce the value.
+ * @param {object} props
+ * @param {string} props.before Path to the "before" screenshot.
+ * @param {string} props.after Path to the "after" screenshot.
+ * @param {string} props.alt What the screenshots show; prefixed with "Before:" and "After:".
+ * @param {string} [props.caption] Caption under the slider. Defaults to a short how-to.
+ * @returns {JSX.Element} A figure with both images, the slider and the caption.
  */
 export default function BeforeAfterSlider({
   before,

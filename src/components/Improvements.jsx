@@ -73,7 +73,11 @@ const icons = {
   ),
 };
 
-/** The first 7 characters of the hash at the end of a GitHub commit URL. */
+/**
+ * The first 7 characters of the hash at the end of a GitHub commit URL.
+ * @param {string} commitUrl A URL ending in `/commit/<hash>`.
+ * @returns {string} The short hash, e.g. "68647a8".
+ */
 const shortHash = (commitUrl) => commitUrl.split("/").pop().slice(0, 7);
 
 const chip = "rounded-full px-2.5 py-0.5 text-xs font-semibold";
@@ -86,6 +90,10 @@ const sources = {
 /**
  * "What I improved" as a numbered timeline of cards. Each card has an icon badge, the title with a source chip
  * (and a metric chip when one was measured), the feedback, what I did and the commit.
+ * @param {object} props
+ * @param {Array<{ title: string, problem: string, solution: string, commitUrl: string, icon?: string, source?: "feedback" | "own", metric?: string }>} props.items
+ *   The project's improvements, in the order they are shown.
+ * @returns {JSX.Element} An ordered list with one card per improvement.
  */
 export default function Improvements({ items }) {
   return (
